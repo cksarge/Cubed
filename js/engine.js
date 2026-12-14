@@ -480,7 +480,11 @@
     if (key === boundKey) return;
     if (bound >= 0 && bound !== st.f) HIC.clearHit(canvas, FACES[bound]);
     // During a press the clip is opened up so drags and selections can run past the tile's edge.
-    boundArgs = { h, clip: wide ? (HIC.hitMode() === 'geometry' ? { x: -FACE, y: -FACE, w: FACE * 3, h: FACE * 3 } : null) : { x: x0, y: y0, w: SHOWN, h: SHOWN } };
+    // With element geometry, a canvasClip also limits which part of the element's picture is refreshed: the rest of the
+    // face froze while the pointer rested on one tile. Hover rebinds on every move, so the pointer is always inside the
+    // bound tile, and the face needs no clip there. The CSS fallback clips with a shield, which leaves pictures alone.
+    const geo = HIC.hitMode() === 'geometry';
+    boundArgs = { h, clip: wide ? (geo ? { x: -FACE, y: -FACE, w: FACE * 3, h: FACE * 3 } : null) : (geo ? null : { x: x0, y: y0, w: SHOWN, h: SHOWN }) };
     HIC.setHit(canvas, FACES[st.f], h, boundArgs.clip); touch();
     Hinv[st.f] = hInverse(h); bound = st.f; boundKey = key;
   }
@@ -515,7 +519,7 @@
   }
   function startTwist(e) {
     const st = drag.st, p = rel(e), dx = p[0] - drag.x, dy = p[1] - drag.y;
-    if (turn || queue.length) { drag.mode = 'dead'; return; }
+    if (turn || queue.length) { drag.mode = 'dead'; eatClick = true; return; }   // a drag while the cube turns is not a press either
     const cb = st.cubie, nl = mulV(cb.rot, st.n).map(Math.round), pc = [cb.pos[0] + nl[0] * 0.5, cb.pos[1] + nl[1] * 0.5, cb.pos[2] + nl[2] * 0.5];
     const Qm = qM3(Q), base = project(st.ctr);
     let best = null;

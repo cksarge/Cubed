@@ -89,7 +89,7 @@
     theme = t; save.theme = t.id; persist();
     const s = S(); if (s && s.beat && s.beat.playing) { s.beat.stop(); const p = $('bt-play'); if (p) { p.setAttribute('aria-pressed', 'false'); p.setAttribute('aria-label', 'Play'); } }
     if (document.activeElement && document.activeElement.blur && document.activeElement.isContentEditable) document.activeElement.blur();
-    C.setTheme(t.faces, t.env, quiet);
+    resetting = true; try { C.setTheme(t.faces, t.env, quiet); } finally { resetting = false; }
     document.body.style.setProperty('--accent', t.accent);
     t.logo.forEach((c, i) => document.body.style.setProperty('--c' + i, c));
     $('guide-title').textContent = 'On the ' + t.name + ' cube';
@@ -99,6 +99,7 @@
   }
 
   // ------------------------------------------------------------ the race
+  let resetting = false;   // true while the cube is put back to solved by the game itself (new race, new cube)
   let race = 'idle', t0 = 0, moves = 0, tRaf = 0;
   const fmt = (ms) => { const s = ms / 1000, m = Math.floor(s / 60); return m + ':' + (s % 60 < 10 ? '0' : '') + (s % 60).toFixed(1); };
   function bestLine() { const b = save.best[theme.id]; return b ? 'Best ' + fmt(b.t) + ' · ' + b.m + ' moves' : 'Scramble, then race to solve'; }
@@ -114,7 +115,8 @@
     if (C.busy()) return;
     const s = S(); if (s) s.unlock();
     cancelAnimationFrame(tRaf); moves = 0; $('r-time').textContent = '0:00.0';
-    if (C.state().moves) { C.setTheme(theme.faces, theme.env, true); }   // start each race from a clean cube
+    race = 'idle';   // the clean-up below reports a solved cube; it is not a finished race
+    if (C.state().moves) { resetting = true; try { C.setTheme(theme.faces, theme.env, true); } finally { resetting = false; } }   // start each race from a clean cube
     setRace('scrambling', 'Scrambling…'); raw.scramble();
   };
   C.solve = function () {
@@ -124,6 +126,7 @@
   C.undo = function () { if (race === 'racing' && C.state().moves) moves++; raw.undo(); };
   window.addEventListener('cubechange', (e) => {
     const d = e.detail || {};
+    if (resetting) return;
     if (race === 'scrambling' && !d.user && !d.queued) { setRace('ready', 'Your first twist starts the clock!'); say('<span>Scrambled! <b>Twist a tile</b> to start the clock.</span>', 2600); return; }
     if (race === 'ready' && d.user) { race = 'racing'; t0 = performance.now(); moves = 0; setRace('racing', 'Go go go!'); clock(); }
     if (race === 'racing' && d.user) { moves++; $('r-sub').textContent = moves + (moves === 1 ? ' move' : ' moves'); }
@@ -199,8 +202,18 @@
       return '<section class="sc-cube' + (locked ? ' locked' : '') + '" style="--a:' + t.accent + '"><header><i></i><h4>' + t.name + '</h4><span>' + (locked ? LOCK + 'Unlocks at ' + t.need + ' ★' : got + ' / ' + t.quests.length) + '</span></header><ul>' +
         t.quests.map((q) => '<li class="' + (has(t.id, q[0]) ? 'done' : '') + '"><i>' + STAR + '</i>' + q[1] + '</li>').join('') + '</ul></section>';
     }).join('');
-    open('m-stars');
+    rb.disabled = !n; open('m-stars');
   }
+  // Reset: a second tap within four seconds confirms. Best times and the games' own scores are kept.
+  const rb = $('st-reset'); let armT = 0;
+  const disarm = () => { clearTimeout(armT); rb.classList.remove('armed'); rb.lastChild.textContent = 'Reset stars'; };
+  rb.addEventListener('click', () => {
+    if (!starCount()) { snd('buzz'); return; }
+    if (!rb.classList.contains('armed')) { rb.classList.add('armed'); rb.lastChild.textContent = 'Tap again to reset all stars'; snd('tick'); armT = setTimeout(disarm, 4000); return; }
+    disarm(); save.stars = {}; persist(); drawQuests(); openStars(); snd('boom');
+    say('<span>Stars reset. Every quest is ready to earn again.</span>');
+    if (theme.need > 0) applyTheme(THEMES[0], true);   // the cube in play is locked again
+  });
   $('stars').addEventListener('click', openStars);
   $('mn-stars').addEventListener('click', openStars);
 
