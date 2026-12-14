@@ -22,13 +22,15 @@
     const holes = [], moles = [];
     RING.forEach(([r, c], i) => {
       const h = at(el('div', 'hole'), T(c), T(r)), pit = el('div', 'pit'), mw = el('div', 'mw'), m = btn('mole', 'Blob ' + (i + 1));
-      m.appendChild(el('i')); mw.appendChild(m); h.appendChild(pit); h.appendChild(mw); $('wh-holes').appendChild(h);
-      m.addEventListener('click', () => { if (!m.classList.contains('up') || m.classList.contains('hit')) return; m.classList.add('hit'); score++; $('wh-score').textContent = score; snd('pop'); clearTimeout(m._t); m._t = setTimeout(() => m.classList.remove('up', 'hit'), 220); });
+      m.appendChild(el('i')); m.appendChild(el('u')); mw.appendChild(m); h.appendChild(pit); h.appendChild(mw); $('wh-holes').appendChild(h);
+      m.addEventListener('click', () => { if (m.classList.contains('peek')) { snd('note', 79); m.classList.remove('peek'); setTimeout(() => { if (!run) m.classList.add('peek'); }, 900); return; } if (!m.classList.contains('up') || m.classList.contains('hit')) return; m.classList.add('hit'); score++; $('wh-score').textContent = score; snd('pop'); clearTimeout(m._t); m._t = setTimeout(() => m.classList.remove('up', 'hit'), 220); });
       holes.push(h); moles.push(m);
     });
     let score = 0, left = 0, run = false, timer = 0, spawner = 0, best = store('whack') || 0;
     const info = $('wh-info'), go = $('wh-go');
     info.textContent = best ? 'best ' + best : '30 sec';
+    const peek = (on) => moles.forEach((m, i) => m.classList.toggle('peek', on && (i === 1 || i === 4 || i === 6)));
+    peek(true);
     function spawn() {
       if (!run) return;
       const free = moles.filter((m) => !m.classList.contains('up'));
@@ -41,12 +43,12 @@
       if (left <= 0) {
         run = false; clearInterval(timer); clearTimeout(spawner); moles.forEach((m) => m.classList.remove('up'));
         if (score > best) { best = score; store('whack', best); }
-        info.textContent = 'best ' + best; go.textContent = 'Again'; go.hidden = false; snd(score >= 15 ? 'win' : 'beep');
+        info.textContent = 'best ' + best; go.textContent = 'Again'; go.hidden = false; peek(true); snd(score >= 15 ? 'win' : 'beep');
         if (score >= 15) quest('whack');
       }
     }
     go.addEventListener('click', () => {
-      score = 0; left = 30; run = true; $('wh-score').textContent = 0; info.textContent = '30 sec'; go.hidden = true;
+      peek(false); score = 0; left = 30; run = true; $('wh-score').textContent = 0; info.textContent = '30 sec'; go.hidden = true;
       clearInterval(timer); timer = setInterval(tick, 1000); spawn(); snd('coin');
     });
   })();
@@ -93,7 +95,7 @@
     const cells = []; let b, over, busy, score = store('tic') || { w: 0, l: 0, d: 0 };
     for (let i = 0; i < 9; i++) { const c = at(btn('ttt', 'Square ' + (i + 1)), T(i % 3), T((i / 3) | 0)); c.addEventListener('click', () => play(i)); $('tt-grid').appendChild(c); cells.push(c); }
     function winner(bd) { for (const L of LINES) if (bd[L[0]] && bd[L[0]] === bd[L[1]] && bd[L[1]] === bd[L[2]]) return L; return null; }
-    function reset() { b = Array(9).fill(''); over = false; busy = false; cells.forEach((c) => { c.className = 'ttt'; c.innerHTML = ''; }); }
+    function reset() { b = Array(9).fill(''); over = false; busy = false; cells.forEach((c) => { c.className = 'ttt'; c.innerHTML = ''; }); cells[4].innerHTML = '<span><b>You are X</b>tap any square</span>'; }
     function put(i, who) { b[i] = who; cells[i].innerHTML = who === 'x' ? X : O; snd('note', who === 'x' ? 72 : 67); }
     function finish(L, who) {
       over = true;
@@ -116,6 +118,7 @@
     function play(i) {
       if (over) { reset(); return; }
       if (busy || b[i]) return;
+      if (b.every((v) => !v)) cells[4].innerHTML = '';
       put(i, 'x'); const L = winner(b); if (L) return finish(L, 'x'); if (b.every(Boolean)) return finish(null, '');
       busy = true; setTimeout(() => { busy = false; cpu(); }, 380);
     }
@@ -125,11 +128,11 @@
   // ---- Lucky Slots
   (function () {
     const SYM = [['7', '#ff3df0'], ['★', '#ffb000'], ['♥', '#ff3d5e'], ['♦', '#2ec8e0'], ['♣', '#36c25a'], ['●', '#7a4dff']];
-    const reels = [0, 1, 2].map((c) => { const r = at(el('div', 'reel'), T(c) + 6, 265); $('sl-reels').appendChild(r); return r; });
+    const reels = [0, 1, 2].map((c) => { const r = at(el('div', 'reel'), T(c) + 6, 265); for (let k = 0; k < 3; k++) r.appendChild(el('span')); $('sl-reels').appendChild(r); return r; });
     let coins = store('coins'); if (coins == null) coins = 25;
     let bet = 1, spinning = false; const vals = [0, 1, 2];
     const coinsEl = $('sl-coins').firstChild, lastEl = $('sl-last').firstChild, spin = $('sl-spin');
-    const showSym = (r, i) => { reels[r].textContent = SYM[i][0]; reels[r].style.color = SYM[i][1]; vals[r] = i; };
+    const showSym = (r, i) => { [i + 5, i, i + 1].forEach((k, n) => { const sp = reels[r].children[n], q = SYM[k % 6]; sp.textContent = q[0]; sp.style.color = q[1]; }); vals[r] = i; };
     [0, 1, 2].forEach((r) => showSym(r, (r + 1) % 6));
     function paint() { coinsEl.textContent = coins; spin.textContent = coins < bet ? (coins ? 'Bet less' : 'Refill') : 'SPIN'; store('coins', coins); }
     $('sl-bet').addEventListener('click', () => { if (spinning) return; bet = bet % 3 + 1; $('sl-bet').textContent = 'Bet ' + bet; paint(); });
@@ -142,9 +145,9 @@
       const out = [0, 1, 2].map(() => (Math.random() < 0.22 ? -1 : (Math.random() * 6) | 0));
       if (out[0] < 0) out[0] = (Math.random() * 6) | 0;
       for (let r = 1; r < 3; r++) if (out[r] < 0) out[r] = out[0];    // a little luck: reels like to match the first
-      reels.forEach((r) => { r._stop = false; });
+      reels.forEach((r) => { r._stop = false; r.classList.add('spin'); });
       [0, 1, 2].forEach((r) => setTimeout(() => {
-        reels[r]._stop = true; showSym(r, out[r]); snd('snap');
+        reels[r]._stop = true; reels[r].classList.remove('spin'); showSym(r, out[r]); snd('snap');
         if (r === 2) {
           clearInterval(iv); spinning = false;
           let win = 0;
@@ -221,7 +224,7 @@
       return '<svg viewBox="0 0 202 202">' + g + '</svg>';
     }
     function draw(p) {
-      p.b.innerHTML = art(p) + (p.stage === 0 ? '<em>tap to plant</em>' : p.stage >= 4 ? '<em>tap to pick!</em>' : '') + (p.stage > 0 && p.stage < 4 ? '<div class="bar"><i style="width:' + Math.round(p.t / 6 * 100) + '%"></i></div>' : '');
+      p.b.innerHTML = art(p) + (p.stage === 0 ? '<em>+</em>' : p.stage >= 4 ? '<em>tap to pick!</em>' : '') + (p.stage > 0 && p.stage < 4 ? '<div class="bar"><i style="width:' + Math.round(p.t / 6 * 100) + '%"></i></div>' : '');
     }
     RING.forEach(([r, c], i) => {
       const b = at(btn('plot', 'Plot ' + (i + 1)), T(c), T(r)), p = { b, stage: 0, t: 0, color: pick(PETALS) };
@@ -278,20 +281,38 @@
     }
   })();
 
-  // ---- Kalimba
+  // ---- Kalimba: free play, or follow the glowing tine through a song
   (function () {
     const X = [60, 120, 180, 300, 360, 420, 540, 600, 660];
     const NOTE = [76, 72, 67, 62, 60, 64, 69, 74, 79], NAME = ['E', 'C', 'G', 'D', 'C', 'E', 'A', 'D', 'G'];
-    let n = 0;
+    const SONGS = [['Mary’s Lamb', [64, 62, 60, 62, 64, 64, 64, 62, 62, 62, 64, 67, 67, 64, 62, 60, 62, 64, 64, 64, 64, 62, 62, 64, 62, 60]],
+      ['Hot Cross Buns', [64, 62, 60, 64, 62, 60, 60, 60, 60, 60, 62, 62, 62, 62, 64, 62, 60]],
+      ['Amazing Grace', [67, 72, 76, 72, 76, 74, 72, 69, 67]]];
+    const tines = []; let song = -1, pos = 0;
+    const count = $('kl-count');
+    function guide() {
+      tines.forEach((t) => t.classList.remove('next'));
+      if (song < 0) { count.textContent = 'free play'; return; }
+      const name = SONGS[song][0], notes = SONGS[song][1];
+      count.textContent = name + ' ' + pos + '/' + notes.length;
+      tines[NOTE.indexOf(notes[pos])].classList.add('next');
+    }
     X.forEach((x, i) => {
       const len = 440 - Math.abs(4 - i) * 38, t = btn('tine', 'Note ' + NAME[i]);
       at(t, x - 22, 40); t.style.height = len + 'px'; t.appendChild(el('b', null, NAME[i]));
       t.addEventListener('pointerdown', () => {
         snd('chime', NOTE[i]); t.classList.remove('ring'); void t.offsetWidth; t.classList.add('ring');
-        n++; $('kl-count').textContent = n + (n === 1 ? ' note' : ' notes'); if (n === 12) quest('kalimba');
+        if (song >= 0 && NOTE[i] === SONGS[song][1][pos]) {
+          if (++pos >= SONGS[song][1].length) {
+            const done = SONGS[song][0]; song = -1; pos = 0; guide(); count.textContent = done + ' ✓';
+            setTimeout(() => snd('fanfare'), 350); quest('kalimba'); return;
+          }
+          guide();
+        }
       });
-      $('kl-tines').appendChild(t);
+      $('kl-tines').appendChild(t); tines.push(t);
     });
+    $('kl-song').addEventListener('click', () => { song = song + 1 >= SONGS.length ? -1 : song + 1; pos = 0; guide(); snd('tick'); });
   })();
 
   // ---- Fortune cookies
@@ -362,31 +383,51 @@
     paint();
   })();
 
-  // ---- Launch
+  // ---- Launch: stop the thrust needle in the green zone to reach orbit
   (function () {
-    const rocket = $('ln-rocket'), go = $('ln-go'), count = $('ln-count'), st = $('ln-st'), sub = $('ln-sub'), km = $('ln-km');
-    let n = store('launches') || 0; $('ln-launches').textContent = n;
+    const rocket = $('ln-rocket'), go = $('ln-go'), st = $('ln-st'), sub = $('ln-sub'), km = $('ln-km'), needle = $('ln-needle');
+    const ZONE = [0.72, 0.86];
+    let n = store('launches') || 0, mode = 'idle', aim = 0, raf = 0, t0 = 0;
+    $('ln-launches').textContent = n;
     const say = (a, b) => { st.textContent = a; sub.textContent = b; };
-    go.addEventListener('click', () => {
-      if (go.disabled) return; go.disabled = true;
-      let c = 3; say('Countdown', 'all systems go'); count.textContent = c; snd('beep', 69);
+    const setNeedle = (v) => { needle.style.top = (150 - v * 150).toFixed(1) + 'px'; };
+    function swing(t) { if (mode !== 'aim') return; aim = 0.5 - 0.5 * Math.cos((t - t0) / 1000 * 3.6); setNeedle(aim); raf = requestAnimationFrame(swing); }
+    function reset() { rocket.style.transition = 'none'; rocket.style.transform = ''; rocket.style.opacity = ''; km.textContent = 0; setNeedle(0); say('Ready', 'press launch'); go.textContent = 'LAUNCH'; go.disabled = false; mode = 'idle'; }
+    function fly(power) {
+      mode = 'fly'; go.disabled = true;
+      const ok = power >= ZONE[0] && power <= ZONE[1], hot = power > ZONE[1];
+      let c = 3; say(String(c), 'countdown'); snd('beep', 69);
       const iv = setInterval(() => {
-        c--;
-        if (c > 0) { count.textContent = c; snd('beep', 69); return; }
-        clearInterval(iv); count.textContent = ''; say('Liftoff!', 'climbing'); snd('beep', 81); snd('whoosh');
-        rocket.classList.add('lit'); requestAnimationFrame(() => rocket.classList.add('fly'));
-        const t0 = performance.now(), alt = setInterval(() => { const t = (performance.now() - t0) / 1000; km.textContent = Math.round(Math.pow(t, 2.6) * 22); if (t > 3.4) { clearInterval(alt); km.textContent = 400; } }, 80);
+        if (--c > 0) { say(String(c), 'countdown'); snd('beep', 69); return; }
+        clearInterval(iv); say('Liftoff!', 'climbing'); snd('beep', 81); snd('whoosh');
+        rocket.classList.add('lit');
+        const top = ok ? 400 : Math.round(power * (hot ? 160 : 300)), dur = ok ? 2.8 : 1.6;
+        rocket.style.transition = 'transform ' + dur + 's cubic-bezier(.55,0,.85,.4)';
+        rocket.style.transform = 'translateY(' + (ok ? -900 : -Math.round(80 + power * 260)) + 'px)';
+        const s0 = performance.now(), alt = setInterval(() => { const k = Math.min(1, (performance.now() - s0) / (dur * 1000)); km.textContent = Math.round(top * k * k); if (k >= 1) clearInterval(alt); }, 80);
         setTimeout(() => {
-          say('In orbit!', 'mission complete'); snd('fanfare'); n++; store('launches', n); $('ln-launches').textContent = n; quest('launch');
-          setTimeout(() => { rocket.classList.remove('lit', 'fly'); km.textContent = 0; say('Ready', 'press launch'); go.disabled = false; }, 2200);
-        }, 3300);
-      }, 800);
+          rocket.classList.remove('lit');
+          if (ok) { say('In orbit!', 'perfect thrust'); snd('fanfare'); n++; store('launches', n); $('ln-launches').textContent = n; quest('launch'); }
+          else if (hot) { say('Kaboom!', 'too much thrust'); snd('boom'); rocket.style.transition = 'transform .3s, opacity .3s'; rocket.style.opacity = '0'; }
+          else { say('Fizzled…', 'not enough thrust'); snd('buzz'); rocket.style.transition = 'transform 1.2s cubic-bezier(.5,0,1,1)'; rocket.style.transform = 'translateY(0)'; }
+          setTimeout(reset, ok ? 2400 : 1900);
+        }, dur * 1000 + 300);
+      }, 700);
+    }
+    go.addEventListener('click', () => {
+      if (mode === 'idle') { mode = 'aim'; t0 = performance.now(); go.textContent = 'STOP'; say('Set thrust', 'stop in the green'); snd('tick'); raf = requestAnimationFrame(swing); return; }
+      if (mode === 'aim') { cancelAnimationFrame(raf); go.textContent = 'LAUNCH'; snd('snap'); fly(aim); }
     });
+    setNeedle(0);
   })();
 
-  // ---- Alien translator: every letter gets its own glyph, drawn from a hidden seed
+  // ---- Alien translator: every letter gets its own glyph, and the aliens write back
   (function () {
-    const pad = $('cm-pad'), out = $('cm-svg'), cache = {};
+    const pad = $('cm-pad'), out = $('cm-svg'), rsvg = $('cm-rsvg'), cache = {};
+    const REPLIES = ['We come in peace. Do you have snacks?', 'Your planet is very blue. Is it cold?', 'Greetings, small cube person!', 'We also enjoy twisting things.',
+      'Please send more of those words.', 'Our leader says hello and also hello.', 'Is this the way to the moon?', 'We have seven eyes and all of them like you.',
+      'Message received. We love it.', 'Can you teach us the solve?', 'Our spaceship is shaped like a cube too!', 'Ha ha ha. (That is alien laughing.)'];
+    let replyT = 0, lastSent = '';
     const P = [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]];
     function glyph(ch) {
       if (cache[ch]) return cache[ch];
@@ -397,20 +438,31 @@
       const dot = r() < 0.4 ? P[(r() * 9) | 0] : null;
       return (cache[ch] = { d, dot });
     }
+    function write(svg, str, color, k) {
+      svg.textContent = ''; let x = 0;
+      for (const ch of str) {
+        if (ch === ' ') { x += 22 * k; continue; }
+        const g = glyph(ch), grp = svgEl('g', { transform: 'translate(' + x + ' 8) scale(' + k + ')' });
+        grp.appendChild(svgEl('path', { d: g.d, fill: 'none', stroke: color, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+        if (g.dot) grp.appendChild(svgEl('circle', { cx: g.dot[0] * 12, cy: g.dot[1] * 18 - 8, r: 3.5, fill: '#ff5d8f' }));
+        svg.appendChild(grp); x += 38 * k;
+      }
+    }
+    function answer(txt) {
+      lastSent = txt; const box = $('cm-in'); box.classList.add('rx'); $('cm-tag').textContent = 'Incoming…'; $('cm-reply').textContent = ''; rsvg.textContent = '';
+      snd('beep', 88);
+      setTimeout(() => {
+        const r = pick(REPLIES); box.classList.remove('rx'); $('cm-tag').textContent = 'They replied:';
+        write(rsvg, r.toLowerCase().replace(/[^a-z ]/g, '').slice(0, 26), '#ff8fb3', 0.7);
+        $('cm-reply').textContent = '“' + r + '”'; snd('reveal', 5);
+        if (txt.split(' ').length >= 3) quest('comms');
+      }, 1300);
+    }
     function render() {
       const txt = pad.innerText.toLowerCase().replace(/\s+/g, ' ').trim();
-      out.textContent = '';
-      const shown = txt.slice(-48); let x = 0, y = 10;
-      for (const ch of shown) {
-        if (x > 640) { x = 0; y += 74; if (y > 160) break; }
-        if (ch === ' ') { x += 22; continue; }
-        const g = glyph(ch), grp = svgEl('g', { transform: 'translate(' + x + ' ' + y + ')' });
-        grp.appendChild(svgEl('path', { d: g.d, fill: 'none', stroke: '#4de8c0', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-        if (g.dot) grp.appendChild(svgEl('circle', { cx: g.dot[0] * 12, cy: g.dot[1] * 18 - 8, r: 3.5, fill: '#ff5d8f' }));
-        out.appendChild(grp); x += 38;
-      }
-      $('cm-tag').textContent = txt ? 'Transmitting · ' + txt.length + ' symbols' : 'Waiting for your message';
-      if (txt.split(' ').filter(Boolean).length >= 3) quest('comms');
+      write(out, txt.slice(-18), '#4de8c0', 1);
+      clearTimeout(replyT);
+      if (txt.split(' ').filter(Boolean).length >= 2 && txt !== lastSent) replyT = setTimeout(() => answer(txt), 1600);
     }
     pad.addEventListener('paste', (e) => { e.preventDefault(); const t = (e.clipboardData || { getData: () => '' }).getData('text/plain'); if (t) document.execCommand('insertText', false, t.slice(0, 200)); });
     function caret() {
@@ -476,7 +528,7 @@
       for (let k = 0; k < 5; k++) g += '<rect x="200" y="' + (230 + k * 58 + bands * 20) + '" width="320" height="' + (14 + ((k * 7 + bands * 30) % 18)) + '" fill="' + (k % 2 ? p[2] : '#fff') + '" transform="rotate(-14 360 360)"/>';
       g += '</g>';
       if (rings) g += '<path d="M98 425Q390 484 622 295" fill="none" stroke="' + p[0] + '" stroke-width="22" stroke-linecap="round" opacity=".9"/>';
-      const MP = [[140, 150, 26], [600, 470, 20], [130, 560, 16], [600, 160, 14]];
+      const MP = [[120, 300, 26], [610, 420, 20], [150, 440, 15], [600, 290, 13]];
       for (let m = 0; m < moons; m++) g += '<circle cx="' + MP[m][0] + '" cy="' + MP[m][1] + '" r="' + MP[m][2] + '" fill="#dfe6f2"/><circle cx="' + (MP[m][0] + MP[m][2] * .3) + '" cy="' + (MP[m][1] + MP[m][2] * .2) + '" r="' + MP[m][2] * .3 + '" fill="#b9c3d6"/>';
       svg.innerHTML = g;
       $('pl-title').textContent = name; $('pl-kind').textContent = p[3]; $('pl-mn').textContent = moons;

@@ -10,28 +10,28 @@
   const THEMES = [
     { id: 'classic', name: 'Studio', blurb: 'The original six: write, draw, make beats, sweep mines.', need: 0,
       faces: ['f-beat', 'f-clock', 'f-twist', 'f-mines', 'f-write', 'f-draw'], colors: ['#1d1b24', '#101a3e', '#43379c', '#4fb09c', '#f1ece1', '#e04a83'],
-      accent: '#7fe0c8', card: ['#2a2170', '#0b1230'], env: null,
+      accent: '#7fe0c8', logo: ['#7fe0c8', '#ff5d8f', '#ffe14d', '#8d78ff', '#ece8df', '#4fb09c'], bg: '#151a38', env: null,
       quests: [['solve', 'Solve it after a scramble'], ['mines', 'Win a round of Mines'], ['beat', 'Play a beat'], ['draw', 'Draw three doodles']],
       guide: [['Beat', 'Toggle pads and press play. Twisting rearranges the groove!'], ['Clock', 'Always on time, even upside down.'], ['Twist', 'The cube’s own remote: scramble, undo, solve.'],
         ['Mines', 'Tap to dig, right-click to flag. Clear the field.'], ['Write', 'Click and type. Words follow the tiles.'], ['Draw', 'Pick an ink and doodle.']] },
     { id: 'arcade', name: 'Arcade', blurb: 'Neon mini-games: whack, echo, slots, stack and more.', need: 0,
       faces: ['f-whack', 'f-reflex', 'f-slots', 'f-stack', 'f-tic', 'f-echo'], colors: ['#9dff3d', '#3b2bd1', '#ff3df0', '#ffe600', '#2ef2ff', '#ff8a3d'],
-      accent: '#ff3df0', card: ['#6a1a8a', '#160628'], env: { bgA: [.19, .05, .29], bgB: [.03, .01, .06], gl1: [.17, .0, .15], gl2: [.0, .10, .16], alb: [.03, .014, .05] },
+      accent: '#ff3df0', logo: ['#ff3df0', '#2ef2ff', '#ffe600', '#9dff3d', '#ff8a3d', '#9b7bff'], bg: '#2a0c3c', env: { bgA: [.19, .05, .29], bgB: [.03, .01, .06], gl1: [.17, .0, .15], gl2: [.0, .10, .16], alb: [.03, .014, .05] },
       quests: [['solve', 'Solve it after a scramble'], ['whack', 'Whack 15 blobs in one round'], ['tic', 'Beat the CPU at Tic-Tac-Toe'], ['slots', 'Hit three of a kind']],
       guide: [['Whack-a-Blob', 'Press Play, then bop blobs for 30 seconds.'], ['Reflex', 'Wait for green, then tap. How fast are you?'], ['Lucky Slots', 'Spin for coins. Three alike pays big.'],
-        ['Stacker', 'Tap to drop the bar. Stack it to the top.'], ['Tic-Tac-Toe', 'You are X. Outsmart the CPU.'], ['Echo', 'Watch the pads light up, then repeat.']] },
+        ['Stacker', 'Tap to drop the bar. Stack it to the top.'], ['Tic-Tac-Toe', 'You are X. Outsmart the CPU.'], ['Echo', 'Watch the pads light up, then play them back.']] },
     { id: 'garden', name: 'Garden', blurb: 'Slow and cozy: grow flowers, care for Mochi, pop bubbles.', need: 2,
       faces: ['f-pet', 'f-fortune', 'f-garden', 'f-bubble', 'f-lantern', 'f-kalimba'], colors: ['#ffc9b8', '#ffd99a', '#a9cf8f', '#b4e0e8', '#ffb048', '#c4824c'],
-      accent: '#ffb48a', card: ['#c98a5e', '#4a3226'], env: { bgA: [.34, .25, .19], bgB: [.08, .06, .05], gl1: [.15, .09, .03], gl2: [.05, .12, .05], alb: [.50, .45, .40] },
+      accent: '#ffb48a', logo: ['#ffb48a', '#8fb98b', '#ffd35c', '#ff8fab', '#fbf5ea', '#c4824c'], bg: '#43312a', env: { bgA: [.34, .25, .19], bgB: [.08, .06, .05], gl1: [.15, .09, .03], gl2: [.05, .12, .05], alb: [.50, .45, .40] },
       quests: [['solve', 'Solve it after a scramble'], ['pet', 'Make Mochi super happy'], ['lantern', 'Light every lantern'], ['garden', 'Pick five flowers']],
       guide: [['Mochi', 'Feed, play and nap. Fill every bar.'], ['Fortune', 'Crack a cookie, read your fortune.'], ['Garden', 'Plant seeds, tap to water, pick the blooms.'],
-        ['Bubble Wrap', 'Pop. Every. Single. One.'], ['Lanterns', 'Each tap flips a lantern and its neighbours. Light them all.'], ['Kalimba', 'Tap the tines to play a tune.']] },
+        ['Bubble Wrap', 'Pop. Every. Single. One.'], ['Lanterns', 'Each tap flips a lantern and its neighbours. Light them all.'], ['Kalimba', 'Play freely, or pick a song and follow the glow.']] },
     { id: 'space', name: 'Space', blurb: 'Mine asteroids, launch rockets, dock ships, talk to aliens.', need: 5,
       faces: ['f-miner', 'f-stars', 'f-launch', 'f-comms', 'f-dock', 'f-planet'], colors: ['#7d6a58', '#152457', '#ff5d6c', '#0f2d33', '#4de8ff', '#9b6bff'],
-      accent: '#4de8ff', card: ['#1d3a7a', '#050817'], env: { bgA: [.035, .075, .18], bgB: [.004, .006, .02], gl1: [.02, .07, .13], gl2: [.09, .03, .15], alb: [.012, .014, .024] },
+      accent: '#4de8ff', logo: ['#4de8ff', '#9b7bff', '#ffb648', '#ff6fa8', '#e8f2ff', '#3a5ab0'], bg: '#0a1430', env: { bgA: [.035, .075, .18], bgB: [.004, .006, .02], gl1: [.02, .07, .13], gl2: [.09, .03, .15], alb: [.012, .014, .024] },
       quests: [['solve', 'Solve it after a scramble'], ['miner', 'Mine 1,000 ore'], ['dock', 'Dock five ships in a row'], ['launch', 'Launch a rocket']],
-      guide: [['Asteroid Miner', 'Tap the rock, buy upgrades, get rich.'], ['Stargazer', 'Connect stars, then name your constellation.'], ['Launch', 'Three, two, one… liftoff!'],
-        ['Translator', 'Type anything. See it in alien.'], ['Docking', 'Press DOCK when the ship is under the port.'], ['Planet Maker', 'Design a world: colours, rings, moons.']] }
+      guide: [['Asteroid Miner', 'Tap the rock, buy upgrades, get rich.'], ['Stargazer', 'Connect stars, then name your constellation.'], ['Launch', 'Stop the thrust needle in the green to reach orbit.'],
+        ['Translator', 'Type a message. The aliens write back!'], ['Docking', 'Press DOCK when the ship is under the port.'], ['Planet Maker', 'Design a world: colours, rings, moons.']] }
   ];
   const byId = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
 
@@ -67,7 +67,9 @@
   // ------------------------------------------------------------ quests
   function drawQuests(popId) {
     const ol = $('quests'); ol.textContent = '';
-    theme.quests.forEach(([id, text]) => { const li = document.createElement('li'); li.innerHTML = STAR + '<span></span>'; li.lastChild.textContent = text; if (has(theme.id, id)) li.className = 'done' + (id === popId ? ' pop' : ''); ol.appendChild(li); });
+    let got = 0;
+    theme.quests.forEach(([id, text]) => { const li = document.createElement('li'); li.innerHTML = '<i>' + STAR + '</i><span></span>'; li.lastChild.textContent = text; if (has(theme.id, id)) { got++; li.className = 'done' + (id === popId ? ' pop' : ''); } ol.appendChild(li); });
+    $('q-n').textContent = got + ' / ' + theme.quests.length + ' \u2605';
     $('star-n').textContent = starCount() + ' / ' + THEMES.reduce((a, t) => a + t.quests.length, 0);
   }
   function award(id) {
@@ -88,9 +90,10 @@
     if (document.activeElement && document.activeElement.blur && document.activeElement.isContentEditable) document.activeElement.blur();
     C.setTheme(t.faces, t.env, quiet);
     document.body.style.setProperty('--accent', t.accent);
+    t.logo.forEach((c, i) => document.body.style.setProperty('--c' + i, c));
     $('chip-name').textContent = t.name + ' cube';
     $('guide-title').textContent = 'On the ' + t.name + ' cube';
-    $('guide').innerHTML = t.guide.map((g) => '<div><b>' + g[0] + '</b>' + g[1] + '</div>').join('');
+    $('guide').innerHTML = t.guide.map((g, i) => '<div class="gf"><img src="media/faces/' + t.faces[i] + '.webp" alt="" loading="lazy"><b>' + g[0] + '</b><span>' + g[1] + '</span></div>').join('');
     drawQuests(); resetRace();
     if (!quiet) { snd('reveal', 8); say('<span>Welcome to the <b>' + t.name + '</b> cube</span>', 2200); }
   }
@@ -151,20 +154,19 @@
   });
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openM) { close(); e.stopPropagation(); } }, true);
 
-  function cube3(t) {   // a little CSS cube showing the theme's colours
-    const faceCss = ['translateZ(33px)', 'rotateY(90deg) translateZ(33px)', 'rotateY(180deg) translateZ(33px)', 'rotateY(-90deg) translateZ(33px)', 'rotateX(90deg) translateZ(33px)', 'rotateX(-90deg) translateZ(33px)'];
-    const order = [4, 0, 5, 1, 2, 3];
-    return '<div class="mini"><div class="cb">' + faceCss.map((tr, k) => '<div class="fc" style="transform:' + tr + ';--f:' + t.colors[order[k]] + '">' + '<i></i>'.repeat(9) + '</div>').join('') + '</div></div>';
-  }
+  const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
   function openCubes() {
     const n = starCount(), wrap = $('cards'); wrap.textContent = '';
     THEMES.forEach((t) => {
       const locked = n < t.need, got = Math.min(t.quests.length, (save.stars[t.id] || []).length), b = save.best[t.id];
       const card = document.createElement('button'); card.type = 'button';
       card.className = 'card' + (t === theme ? ' on' : '') + (locked ? ' locked' : '');
-      card.style.setProperty('--c1', t.card[0]); card.style.setProperty('--c2', t.card[1]);
-      card.innerHTML = (t === theme ? '<span class="tagp">Playing</span>' : locked ? '<span class="tagp">🔒 ' + t.need + ' ★ to unlock</span>' : '') + cube3(t) +
-        '<h4>' + t.name + '</h4><p>' + t.blurb + '</p><div class="meta"><span class="st">' + '★'.repeat(got) + '<span style="opacity:.35">' + '★'.repeat(Math.max(0, t.quests.length - got)) + '</span></span><span>' + (b ? '⏱ ' + fmt(b.t) : '') + '</span></div>';
+      card.style.setProperty('--bg', t.bg); card.style.setProperty('--a', t.accent);
+      card.setAttribute('aria-label', t.name + ' cube' + (locked ? ', locked' : ''));
+      let pips = ''; for (let k = 0; k < t.quests.length; k++) pips += '<i class="' + (k < got ? 'on' : '') + '"></i>';
+      card.innerHTML = (t === theme ? '<span class="tagp">Playing</span>' : '') +
+        '<div class="pic"><img src="media/cubes/' + t.id + '.webp" alt="" draggable="false">' + (locked ? '<div class="lock"><i>' + LOCK + '</i>Earn ' + t.need + ' ★<br>to unlock</div>' : '') + '</div>' +
+        '<div class="plaque"><h4>' + t.name + '</h4><p>' + t.blurb + '</p><div class="meta"><span class="pips">' + pips + '</span><span>' + (b ? 'Best ' + fmt(b.t) : 'No time yet') + '</span></div></div>';
       card.addEventListener('click', () => {
         if (locked) { snd('buzz'); say('<span>Earn <b>' + (t.need - n) + ' more ★</b> to unlock the ' + t.name + ' cube. Try the quests!</span>'); return; }
         close(); if (t !== theme) applyTheme(t, false);

@@ -109,7 +109,7 @@
 
   <section class="face gdn" id="f-kalimba" drawable hidden aria-label="Kalimba">
     <div id="kl-hole"></div><div id="kl-tines"></div><div id="kl-bridge"></div>
-    <div id="kl-label">Kalimba</div><div id="kl-count">0 notes</div>
+    <div id="kl-label">Kalimba</div><div id="kl-count">free play</div><button id="kl-song" type="button">Songs &#9835;</button>
   </section>
 
   <section class="face gdn" id="f-fortune" drawable hidden aria-label="Fortune Cookies">
@@ -127,7 +127,7 @@
         <path d="M294 246c-18-34-48-58-84-62" stroke="#b06a1e" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/></g>
       <g class="tab"><path d="M232 196l118 70-12 22-118-70z" fill="#fffdf7" stroke="#e6d3ae" stroke-width="2"/><path d="M252 218l70 41M248 228l44 26" stroke="#e0533c" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>
     </svg></button>
-    <div id="ft-hint">Tap the cookie</div>
+    <div id="ft-hint">Tap the<br>cookie</div>
     <div id="ft-slip"></div>
     <div id="ft-lucky"></div>
   </section>
@@ -160,7 +160,7 @@
       <circle cx="60" cy="120" r="18" fill="#4de8ff" stroke="#7c86a8" stroke-width="6"/>
       <path d="M28 200L4 250v20h24zM92 200l24 50v20H92z" fill="#ff5d6c"/><rect x="44" y="262" width="32" height="16" rx="4" fill="#7c86a8"/></svg></div>
     <div class="tl" id="ln-status"><b id="ln-st">Ready</b><span id="ln-sub">Press launch</span></div>
-    <div class="tl" id="ln-count"></div>
+    <div class="tl" id="ln-gauge"><span class="lab" style="position:static">thrust</span><div id="ln-track"><i id="ln-zone"></i><b id="ln-needle"></b></div></div>
     <div class="tl" id="ln-alt"><span class="lab" style="position:static">altitude</span><b id="ln-km">0</b><span class="lab" style="position:static">km</span></div>
     <div id="ln-n"><b id="ln-launches">0</b>launches</div>
     <button id="ln-go" type="button">LAUNCH</button>
@@ -169,8 +169,8 @@
   <section class="face spc" id="f-comms" drawable hidden aria-label="Alien Translator">
     <div id="cm-head"><i></i>Alien translator</div>
     <div id="cm-pad" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true"></div>
-    <div id="cm-out"><svg id="cm-svg" viewBox="0 0 672 180"></svg></div>
-    <div id="cm-tag">Transmitting&hellip;</div>
+    <div id="cm-out"><svg id="cm-svg" viewBox="0 0 672 90"></svg></div>
+    <div id="cm-in"><span id="cm-tag">No signal yet</span><svg id="cm-rsvg" viewBox="0 0 660 50"></svg><b id="cm-reply"></b></div>
   </section>
 
   <section class="face spc" id="f-stars" drawable hidden aria-label="Stargazer">
@@ -192,7 +192,7 @@
 
   <section class="face spc" id="f-dock" drawable hidden aria-label="Docking">
     <div id="dk-port"><svg viewBox="0 0 140 160"><rect x="10" y="0" width="120" height="70" rx="16" fill="#26407e"/><rect x="0" y="20" width="140" height="22" rx="6" fill="#5a6487"/><rect x="44" y="70" width="52" height="40" rx="6" fill="#7c86a8"/><rect x="50" y="108" width="40" height="10" rx="3" fill="#4de8ff"/><circle cx="40" cy="36" r="6" fill="#ffb648"/><circle cx="100" cy="36" r="6" fill="#ffb648"/></svg></div>
-    <div id="dk-msg">Line up under the port</div>
+    <div class="tl" id="dk-msg">Line up under the port</div>
     <div id="dk-lane"></div><div id="dk-zone"></div>
     <div id="dk-ship"><svg viewBox="0 0 120 140"><path d="M60 4l20 30v50l26 26v20H14v-20l26-26V34z" fill="#eef2fb"/><rect x="48" y="0" width="24" height="12" rx="3" fill="#4de8ff"/><circle cx="60" cy="60" r="12" fill="#4de8ff" stroke="#7c86a8" stroke-width="4"/><path d="M14 120h92" stroke="#ff6fa8" stroke-width="8"/></svg></div>
     <div class="tl" id="dk-streak"><span class="lab" style="position:static">streak</span><b id="dk-s">0</b></div>
@@ -201,54 +201,53 @@
   </section>
 </canvas>
 <header id="hud">
-  <h1 id="brand">Cubed</h1>
-  <button id="chip" type="button" aria-label="Choose a cube"><i id="chip-dot"></i><span id="chip-name">Studio</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <ol id="quests" aria-label="Quests"></ol>
+  <div id="brand"><span id="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h1>Cubed</h1></div>
+  <button id="chip" class="tile" type="button" aria-label="Choose a cube"><span id="chip-label">Now playing</span><b id="chip-name">Studio</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <section id="sheet" aria-label="Quests"><h2>Quests <span id="q-n"></span></h2><ol id="quests"></ol></section>
 </header>
 
 <nav id="tools">
-  <div id="stars" title="Stars earned"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor"/></svg><b id="star-n">0</b></div>
-  <button class="tb" id="b-cubes" type="button"><svg viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.8 7.4L12 12l8.2-4.6M12 12v9.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Cubes</span></button>
-  <button class="tb icon" id="b-sound" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path class="wave" d="M15.5 9c1.2 1.6 1.2 4.4 0 6M18 6.5c2.6 3 2.6 8 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-  <button class="tb icon" id="b-help" type="button" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor"/></svg></button>
+  <div id="stars" class="tile flat" title="Stars earned"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor"/></svg><b id="star-n">0</b></div>
+  <button class="tile" id="b-cubes" type="button"><svg viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.8 7.4L12 12l8.2-4.6M12 12v9.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Cubes</span></button>
+  <button class="tile sq" id="b-sound" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path class="wave" d="M15.5 9c1.2 1.6 1.2 4.4 0 6M18 6.5c2.6 3 2.6 8 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+  <button class="tile sq" id="b-help" type="button" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M9.3 9.2a2.7 2.7 0 1 1 3.7 2.5c-.8.3-1 .9-1 1.6v.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="currentColor"/></svg></button>
 </nav>
 
 <div id="race" role="group" aria-label="Speed solve">
-  <button class="rb go" id="r-scr" type="button"><svg viewBox="0 0 24 24"><path d="M3 7h3c4.5 0 6 10 10.5 10H21M18 14l3 3-3 3M3 17h3c1.5 0 2.5-1 3.5-2.5M12.5 9.5C13.5 8 14.5 7 16.5 7H21M18 4l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scramble</span></button>
-  <div id="r-mid"><b id="r-time">0:00.0</b><span id="r-sub">Scramble, then race to solve</span></div>
-  <button class="rb" id="r-undo" type="button" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 4L3.5 8.5 8 13M3.5 8.5h11a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <button class="rb" id="r-solve" type="button" aria-label="Solve it for me"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/></svg></button>
+  <button class="tile go" id="r-scr" type="button"><svg viewBox="0 0 24 24"><path d="M3 7h3c4.5 0 6 10 10.5 10H21M18 14l3 3-3 3M3 17h3c1.5 0 2.5-1 3.5-2.5M12.5 9.5C13.5 8 14.5 7 16.5 7H21M18 4l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scramble</span></button>
+  <div id="lcd"><div id="lcd-digits"><s aria-hidden="true">8:88.8</s><b id="r-time">0:00.0</b></div><span id="r-sub">Scramble, then race to solve</span></div>
+  <button class="tile sq" id="r-undo" type="button" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M8 4L3.5 8.5 8 13M3.5 8.5h11a5.5 5.5 0 0 1 0 11H8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="tile sq" id="r-solve" type="button" aria-label="Solve it for me" title="Solve it for me"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/></svg></button>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<div class="modal" id="m-cubes" hidden><div class="sheet wide">
-  <button class="x" type="button" data-close aria-label="Close">&times;</button>
-  <h2>Pick a cube</h2><p class="lead">Every cube has six playable faces. Finish quests to earn stars and unlock more cubes.</p>
+<div class="modal" id="m-cubes" hidden><div class="shelf">
+  <button class="x tile sq" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <h2>Choose your cube</h2><p class="lead">Six playable faces on every cube. Finish quests to earn <b>&#9733;</b> and unlock the rest of the shelf.</p>
   <div id="cards"></div>
 </div></div>
 
-<div class="modal" id="m-help" hidden><div class="sheet">
-  <button class="x" type="button" data-close aria-label="Close">&times;</button>
+<div class="modal" id="m-help" hidden><div class="sheet help">
+  <button class="x tile sq" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <h2 id="help-title">How to play</h2>
-  <ul class="how">
-    <li><b>Twist</b>Drag any tile to turn its row.</li>
-    <li><b>Spin</b>Drag the empty space around the cube to look around.</li>
-    <li><b>Play</b>Every face is a little game or toy. Tap it. It still works when it's scrambled!</li>
-    <li><b>Race</b>Hit <em>Scramble</em>. The clock starts on your first twist and stops when the cube is solved.</li>
-    <li><b>Stars</b>Finish quests to earn stars. Stars unlock new cubes.</li>
-  </ul>
+  <ol class="how two">
+    <li><i>1</i><div><b>Twist.</b> Drag any tile to turn its row. Drag the space around the cube to spin it.</div></li>
+    <li><i>2</i><div><b>Play.</b> Every face is a game or a toy. Tap it. It keeps working when it&rsquo;s scrambled!</div></li>
+    <li><i>3</i><div><b>Race.</b> Press Scramble. The clock starts on your first twist and stops when it&rsquo;s solved.</div></li>
+    <li><i>4</i><div><b>Collect.</b> Quests earn stars. Stars unlock new cubes.</div></li>
+  </ol>
   <h3 id="guide-title">On this cube</h3>
   <div id="guide"></div>
-  <button class="cta" type="button" data-close>Let's play</button>
+  <button class="tile go cta" type="button" data-close>Let&rsquo;s play</button>
 </div></div>
 
 <div class="modal" id="m-win" hidden><div class="sheet small">
   <div id="win-badge">Solved!</div>
-  <div id="win-time">0:00.0</div>
+  <div id="win-lcd"><s aria-hidden="true">8:88.8</s><b id="win-time">0:00.0</b></div>
   <div id="win-info"></div>
-  <div class="row"><button class="cta" type="button" id="win-again">Race again</button><button class="ghost" type="button" id="win-cubes">Other cubes</button></div>
+  <div class="row"><button class="tile go cta" type="button" id="win-again">Race again</button><button class="tile cta" type="button" id="win-cubes">Other cubes</button></div>
 </div></div>
 
 <script src="js/unsupported.js"></script>
