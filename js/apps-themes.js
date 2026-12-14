@@ -44,7 +44,7 @@
         run = false; clearInterval(timer); clearTimeout(spawner); moles.forEach((m) => m.classList.remove('up'));
         if (score > best) { best = score; store('whack', best); }
         info.textContent = 'Best ' + best; go.textContent = 'Again'; go.hidden = false; peek(true); snd(score >= 15 ? 'win' : 'beep');
-        if (score >= 15) quest('whack');
+        if (score >= 15) quest('whack'); if (score >= 25) quest('whack25');
       }
     }
     go.addEventListener('click', () => {
@@ -80,7 +80,7 @@
         say.textContent = 'Oops! Best ' + best; lv.textContent = reached; go.textContent = 'Again'; go.hidden = false; return;
       }
       if (++pos === seq.length) {
-        mode = 'wait'; if (seq.length >= 6) quest('echo');
+        mode = 'wait'; if (seq.length >= 6) quest('echo'); if (seq.length >= 10) quest('echo10');
         timers.push(setTimeout(() => { seq.push((Math.random() * 8) | 0); show(); }, 650));
       }
     }
@@ -233,7 +233,7 @@
       const b = at(btn('plot', 'Plot ' + (i + 1)), T(c), T(r)), p = { b, stage: 0, t: 0, color: pick(PETALS) };
       b.addEventListener('click', () => {
         if (p.stage === 0) { p.stage = 1; p.t = 0; p.color = pick(PETALS); snd('note', 64); }
-        else if (p.stage >= 4) { p.stage = 0; picked++; store('flowers', picked); $('gd-n').textContent = picked; snd('reveal', 6); if (picked >= 5) quest('garden'); }
+        else if (p.stage >= 4) { p.stage = 0; picked++; store('flowers', picked); $('gd-n').textContent = picked; snd('reveal', 6); if (picked >= 5) quest('garden'); if (picked >= 25) quest('garden25'); }
         else { p.t += 2; snd('pop'); if (p.t >= 6) { p.t = 0; p.stage++; snd('chime', 72 + p.stage * 2); } }
         draw(p);
       });
@@ -335,7 +335,7 @@
       open = true; cookie.classList.add('open'); slip.textContent = F[i]; slip.classList.add('show'); $('ft-hint').hidden = true;
       const nums = []; while (nums.length < 4) { const k = 1 + ((Math.random() * 54) | 0); if (nums.indexOf(k) < 0) nums.push(k); }
       $('ft-lucky').textContent = 'Lucky: ' + nums.sort((a, b) => a - b).join(' · ');
-      n++; store('fortunes', n); $('ft-n').textContent = n; snd('snap'); setTimeout(() => snd('reveal', 4), 120); if (n >= 3) quest('fortune');
+      n++; store('fortunes', n); $('ft-n').textContent = n; window.dispatchEvent(new CustomEvent('cubestat', { detail: 'fortune' })); snd('snap'); setTimeout(() => snd('reveal', 4), 120); if (n >= 3) quest('fortune'); if (n >= 20) quest('fortune20');
     });
   })();
 
@@ -374,7 +374,7 @@
       $('mi-n').textContent = fmt(ore); $('mi-ps').textContent = fmt(ps()); $('mi-pt').textContent = fmt(pt()); $('mi-all').textContent = fmt(all);
       UP.forEach((u, i) => { const b = $('mi-u' + i), html = u.name + '<small>' + u.what + '</small><small>' + fmt(cost(i)) + ' ore · x' + own[i] + '</small>'; if (b._h !== html) { b.innerHTML = html; b._h = html; } b.disabled = ore < cost(i); });
       store('miner', { ore, all, own });
-      if (all >= 1000) quest('miner');
+      if (all >= 1000) quest('miner'); if (all >= 100000) quest('miner100k');
     }
     function gain(n) { ore += n; all += n; }
     $('mi-rock').addEventListener('click', () => {
@@ -568,7 +568,7 @@
         if (ok) {
           streak++; $('dk-s').textContent = streak; speed += 0.35; msg.textContent = off < 12 ? 'Perfect dock!' : 'Docked!'; snd('win');
           if (streak > best) { best = streak; store('dock', best); $('dk-b').textContent = best; }
-          if (streak >= 5) quest('dock');
+          if (streak >= 5) quest('dock'); if (streak >= 10) quest('dock10');
         } else { msg.textContent = 'Missed! Press Dock to retry'; snd('boom'); run = false; cancelAnimationFrame(raf); }
         setTimeout(() => { ship.classList.remove('up'); ship.style.top = '300px'; phase = Math.random() * 6; place(); docking = false; }, 450);
       }, 380);

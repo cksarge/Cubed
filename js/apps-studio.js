@@ -131,7 +131,7 @@
     if (Math.hypot(x - pen.x, y - pen.y) > 3) extend(pen, x, y);
   });
   let inked = 0;
-  const lift = () => { if (pen && pen.d.length > 60 && ++inked === 3) quest('draw'); pen = null; };
+  const lift = () => { if (pen && pen.d.length > 60) { ++inked; if (inked >= 3) quest('draw'); if (inked >= 10) quest('draw10'); } pen = null; };
   svg.addEventListener('pointerup', lift); svg.addEventListener('pointercancel', lift); svg.addEventListener('lostpointercapture', lift);
 
   // ---------------------------------------------------------------- Clock
@@ -242,7 +242,7 @@
     if (left === 0) {
       live = false;
       for (let j = 0; j < N * N; j++) if (mine[j]) cells[j].className = 'cell flag won';
-      if (s) s.win(); quest('mines');
+      if (s) s.win(); quest('mines'); try { const w = (+localStorage.getItem('cubed.minewins') || 0) + 1; localStorage.setItem('cubed.minewins', w); if (w >= 3) quest('mines3'); } catch (_) {}
     } else if (s) s.reveal(n);
   }
   for (let i = 0; i < N * N; i++) {
@@ -297,7 +297,7 @@
         const s = snd();
         if (!slide(n)) { if (s && s.buzz) s.buzz(); return; }
         if (s && s.pop) s.pop(); place();
-        if (pos.every((p, m) => p === m)) { won = true; face.classList.add('won'); if (s && s.fanfare) s.fanfare(); quest('slide'); }
+        if (pos.every((p, m) => p === m)) { won = true; face.classList.add('won'); if (s && s.fanfare) s.fanfare(); quest('slide'); try { const w = (+localStorage.getItem('cubed.slidewins') || 0) + 1; localStorage.setItem('cubed.slidewins', w); if (w >= 3) quest('slide3'); } catch (_) {} }
       });
       keys.push(b); board.appendChild(b);
     }

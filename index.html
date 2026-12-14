@@ -9,6 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23121116'/%3E%3Cg fill='%237fe0c8'%3E%3Crect x='5' y='5' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='5' width='6' height='6' rx='1.5' fill='%23ff5d8f'/%3E%3Crect x='21' y='5' width='6' height='6' rx='1.5' fill='%23ffe14d'/%3E%3Crect x='5' y='13' width='6' height='6' rx='1.5' fill='%238d78ff'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5'/%3E%3Crect x='21' y='13' width='6' height='6' rx='1.5' fill='%23ff5d8f'/%3E%3Crect x='5' y='21' width='6' height='6' rx='1.5' fill='%23ffe14d'/%3E%3Crect x='13' y='21' width='6' height='6' rx='1.5' fill='%238d78ff'/%3E%3Crect x='21' y='21' width='6' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/kitchen.css">
+<link rel="stylesheet" href="css/ocean.css">
+<link rel="stylesheet" href="css/spooky.css">
+<link rel="stylesheet" href="css/snow.css">
 <link rel="stylesheet" href="css/hud.css">
 </head>
 <body>
@@ -198,6 +202,7 @@
 
 <nav id="tools">
   <button id="stars" class="tile" type="button" title="Your stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor"/></svg><b id="star-n">0</b></button>
+  <button class="tile sq" id="b-style" type="button" aria-label="Rewards" title="Rewards"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7c-1.5-3.5-5.5-3.5-5.5-1S10 7 12 7c1.5-3.5 5.5-3.5 5.5-1S14 7 12 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   <button class="tile sq" id="b-sound" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path class="wave" d="M15.5 9c1.2 1.6 1.2 4.4 0 6M18 6.5c2.6 3 2.6 8 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
   <button class="tile sq" id="b-help" type="button" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M9.3 9.2a2.7 2.7 0 1 1 3.7 2.5c-.8.3-1 .9-1 1.6v.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="currentColor"/></svg></button>
 </nav>
@@ -216,10 +221,12 @@
   <div id="mn-top">
     <div id="mn-brand"><span id="mn-logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h1>Cubed</h1></div>
     <p id="mn-tag">A puzzle cube where every face is a game. <br>Twist it, play it, race it.</p>
+    <button id="mn-rank" type="button" title="Your rank and rewards"></button>
   </div>
   <div id="cards"></div>
   <div id="mn-foot">
     <button class="tile" id="mn-stars" type="button"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor"/></svg><b id="mn-star-n">0</b><span>stars</span></button>
+    <button class="tile" id="mn-style" type="button"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7c-1.5-3.5-5.5-3.5-5.5-1S10 7 12 7c1.5-3.5 5.5-3.5 5.5-1S14 7 12 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Rewards</span></button>
     <button class="tile" id="mn-help" type="button"><svg viewBox="0 0 24 24"><path d="M9.3 9.2a2.7 2.7 0 1 1 3.7 2.5c-.8.3-1 .9-1 1.6v.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="currentColor"/></svg><span>How to play</span></button>
     <button class="tile sq" id="mn-sound" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path class="wave" d="M15.5 9c1.2 1.6 1.2 4.4 0 6M18 6.5c2.6 3 2.6 8 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
   </div>
@@ -232,6 +239,18 @@
   <div id="st-track"><i id="st-fill"></i><div id="st-marks"></div></div>
   <div id="st-list"></div>
   <div id="st-foot"><button class="tile" id="st-reset" type="button"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19.5 4.5v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset stars</span></button></div>
+</div></div>
+
+<div class="modal" id="m-style" hidden><div class="sheet style">
+  <button class="x tile sq" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <h2>Rewards</h2>
+  <div id="rk"><i id="rk-ic" class="rk-ic"></i><div><b id="rk-name">Fresh Cube</b><span id="rk-sub"></span><div id="rk-bar"><i id="rk-fill"></i></div><div id="rk-steps"></div></div></div>
+  <p class="lead">Every star you earn, gold ones too, unlocks something new. Pick what you like.</p>
+  <h3>Cube finish</h3><div class="opts" id="o-finish"></div>
+  <h3>Room</h3><div class="opts" id="o-room"></div>
+  <h3>Twist sound</h3><div class="opts" id="o-sound"></div>
+  <h3>Win party</h3><div class="opts" id="o-party"></div>
+  <h3>Trophies <span id="tr-n"></span></h3><div id="trophies"></div>
 </div></div>
 
 <div class="modal" id="m-help" hidden><div class="sheet help">
@@ -259,6 +278,11 @@
 <script src="js/sound.js"></script>
 <script src="js/apps-studio.js"></script>
 <script src="js/apps-themes.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/apps-kitchen.js"></script>
+<script src="js/apps-ocean.js"></script>
+<script src="js/apps-spooky.js"></script>
+<script src="js/apps-snow.js"></script>
 <script>window.CUBE_MEDIA = { video: 'media/demo.mp4', poster: 'media/demo.jpg' };</script>
 <script src="js/engine.js"></script>
 <script src="js/game.js"></script>

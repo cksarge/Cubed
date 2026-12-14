@@ -196,8 +196,14 @@
   let FACES = ['f-beat', 'f-clock', 'f-slide', 'f-mines', 'f-write', 'f-draw'].map((id) => document.getElementById(id));
   const ALLFACES = [...canvas.querySelectorAll('.face')];
   // Theme colours for the room and the cube's plastic. They ease towards ENVgoal when the cube changes.
-  const ENV0 = { bgA: [.115, .140, .270], bgB: [.027, .031, .051], gl1: [.070, .016, .050], gl2: [.014, .040, .085], alb: [.020, .021, .027] };
-  let ENV = JSON.parse(JSON.stringify(ENV0)), ENVgoal = JSON.parse(JSON.stringify(ENV0));
+  const ENV0 = { bgA: [.115, .140, .270], bgB: [.027, .031, .051], gl1: [.070, .016, .050], gl2: [.014, .040, .085], alb: [.020, .021, .027], st: [0, 0, 0] };
+  let ENV = JSON.parse(JSON.stringify(ENV0)), ENVgoal = JSON.parse(JSON.stringify(ENV0)), FIN = null, ROOM = null, lastEnv = null;
+  function applyEnv(env, quiet) {
+    lastEnv = env; const src = ROOM ? Object.assign({}, env, ROOM) : env;
+    for (const k in ENV0) ENVgoal[k] = (src[k] || ENV0[k]).slice();
+    if (quiet) ENV = JSON.parse(JSON.stringify(ENVgoal));
+    invalidate();
+  }
   const FACE = 720, TILE = 240, TEX = 1440;
   const HIC = window.HIC;   // adapter over the two generations of the API; chosen by feature, never by version
   canvas.setAttribute('layoutsubtree', '');
@@ -389,11 +395,16 @@
       for (let f = 0; f < 6; f++) { dirty[f] = true; Hinv[f] = null; }
       queue = []; turn = null; history = []; openTwisted = false;
       for (const cb of cubies) { cb.pos = cb.home.slice(); cb.rot = I3.slice(); }
-      if (env) { for (const k in ENV0) ENVgoal[k] = (env[k] || ENV0[k]).slice(); }
-      if (quiet) ENV = JSON.parse(JSON.stringify(ENVgoal));
+      if (env) applyEnv(env, quiet);
       else { spin = null; vel = [0, 0]; intro = { t: 0, dur: 1.3, from: qmul(qaxis([1, 0, 0], 0.15), qaxis([0, 1, 0], -2.4)), to: HOME.slice() }; Q = intro.from.slice(); sweep = 0.0001; }
       announce(false); invalidate();
     },
+    // A victory lap: the cube spins round once and a light sweeps over it.
+    celebrate() { spin = null; vel = [0, 0]; intro = { t: 0, dur: 1.6, from: qmul(qaxis([1, 0, 0], -0.25), qaxis([0, 1, 0], 3.05)), to: HOME.slice() }; Q = intro.from.slice(); sweep = 0.0001; invalidate(); },
+    // The cube's body: null for the room's own dark plastic, or { alb, metal, wood, frost } for a reward finish.
+    setFinish(fin) { FIN = fin || null; invalidate(); },
+    // The room around the cube: overrides the theme's backdrop colours (null to go back to the theme's).
+    setRoom(env) { ROOM = env || null; if (lastEnv) applyEnv(lastEnv, false); },
     view(yaw, pitch) { pristine = false; sway = 0; Q = qmul(qaxis([1, 0, 0], pitch), qaxis([0, 1, 0], yaw)); intro = null; spin = null; invalidate(); }
   };
   window.Cube = API;
@@ -638,13 +649,20 @@ vec3 env(vec3 d, float r){
   c += vec3(.95,.97,1.) * 2.4 * box(d, normalize(vec3(-.42,.36,.83)), vec2(.07,1.4), .05 + r);
   return c;
 }
-uniform vec3 uBgA, uBgB, uGl1, uGl2;
+uniform vec3 uBgA, uBgB, uGl1, uGl2, uSt;
 vec3 backdrop(vec2 uv, float aspect){
   vec2 p = (uv - vec2(.5,.56)) * vec2(aspect, 1.);
   float r = length(p);
   vec3 c = mix(uBgA, uBgB, smoothstep(0., .92, r));
   vec2 a = p - vec2(-.62,-.20), b = p - vec2(.66,.26);
   c += uGl1 * exp(-dot(a,a) * 3.2) + uGl2 * exp(-dot(b,b) * 2.6);
+  if (uSt.x > 0.) {   // a field of stars for the night room
+    vec2 g = p * 46., id = floor(g), f = fract(g) - .5;
+    float h = fract(sin(dot(id, vec2(127.1, 311.7))) * 43758.5453), h2 = fract(h * 91.7);
+    vec2 o = vec2(fract(h * 13.1), fract(h * 7.3)) - .5;
+    float s = smoothstep(.09 * (.4 + h2), 0., length(f - o * .7)) * step(.86, h);
+    c += uSt.x * s * mix(vec3(.75,.82,1.), vec3(1.,.9,.75), h2) * 1.4;
+  }
   return c;
 }
 float dither(vec2 p){ return (fract(52.9829189 * fract(dot(p, vec2(.06711056,.00583715)))) - .5) / 255.; }
@@ -654,7 +672,7 @@ vec3 display(vec3 c){ c = max(c, 0.); c = mix(c, 1. - exp(-(c - .7) * 2.2) * .3 
   const bodyP = program(`
 in vec3 aPos; in vec3 aNor; uniform mat4 uVP, uModel; out vec3 vP, vN, vL;
 void main(){ vec4 w = uModel * vec4(aPos,1.); vP = w.xyz; vL = aPos; vN = mat3(uModel) * aNor; gl_Position = uVP * w; }`, COMMON + `
-in vec3 vP, vN, vL; uniform vec3 uEye, uAlb; uniform float uDim, uFade, uFloor; out vec4 o;
+in vec3 vP, vN, vL; uniform vec3 uEye, uAlb; uniform vec4 uFin; uniform float uDim, uFade, uFloor; out vec4 o;
 void main(){
   vec3 N = normalize(vN), V = normalize(uEye - vP), R = reflect(-V, N);
   float ndv = max(dot(N,V), 0.), F = .05 + .95 * pow(1. - ndv, 5.);
@@ -662,8 +680,15 @@ void main(){
   float ao = 1. - .55 * smoothstep(.493 - .075, .493 - .005, second);
   vec3 L = normalize(vec3(.30,.82,.48));
   vec3 alb = uAlb;
+  if (uFin.y > 0.) {   // wood: rings and grain running through the block
+    float ring = sin(length(vL.xz * vec2(1., .35) + vec2(.9, 2.3)) * 46. + sin(vL.y * 9. + vL.x * 4.) * 1.6) * .5 + .5;
+    float fib = sin(vL.y * 240. + sin(vL.x * 30.) * 3.) * .5 + .5;
+    alb *= 1. - uFin.y * (.38 * ring + .08 * fib);
+  }
   vec3 col = alb * ao * (max(dot(N,L),0.) * .78 + .16 + .16 * (N.y * .5 + .5) + vec3(.55,.68,1.) * .22 * max(dot(N, normalize(vec3(-.92,.22,.30))), 0.));
-  col += env(R, .10) * F * 1.1 * ao;
+  vec3 tint = mix(vec3(1.), alb / max(max(alb.r, alb.g), max(alb.b, .001)), uFin.x);   // metals colour their reflections
+  col += env(R, mix(.10, .035, uFin.x)) * mix(F * 1.1, .35 + .65 * F, uFin.x) * tint * ao * (1. + uFin.x * 1.4);
+  col += uFin.z * ao * (vec3(.50,.66,.86) * (.18 + .5 * pow(1. - ndv, 1.6)) + vec3(.9,.95,1.) * smoothstep(.40, .49, second) * .25);   // frosted glass glows at its edges
   col += vec3(.56,.70,1.) * pow(1. - ndv, 2.5) * (.10 + .55 * max(dot(N, normalize(vec3(-.7,.35,-.6))), 0.)) * ao;
   col += pow(max(dot(N, normalize(L + V)), 0.), 90.) * .2 * ao;
   o = vec4(display(col) * uDim * exp(-(vP.y - uFloor) * uFade) + dither(gl_FragCoord.xy), 1.);
@@ -804,11 +829,11 @@ void main(){
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
   const M16 = new Float32Array(16);
-  function envU(P) { const u = P.u; if (u.uBgA) gl.uniform3fv(u.uBgA, ENV.bgA); if (u.uBgB) gl.uniform3fv(u.uBgB, ENV.bgB); if (u.uGl1) gl.uniform3fv(u.uGl1, ENV.gl1); if (u.uGl2) gl.uniform3fv(u.uGl2, ENV.gl2); }
+  function envU(P) { const u = P.u; if (u.uBgA) gl.uniform3fv(u.uBgA, ENV.bgA); if (u.uBgB) gl.uniform3fv(u.uBgB, ENV.bgB); if (u.uGl1) gl.uniform3fv(u.uGl1, ENV.gl1); if (u.uGl2) gl.uniform3fv(u.uGl2, ENV.gl2); if (u.uSt) gl.uniform3fv(u.uSt, ENV.st); }
   let sweep = 0;   // 0 = off, otherwise the 0..1 progress of the light that crosses the cube when it is solved
   function drawCube(vp, eye, dim, fade) {
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true);
-    gl.useProgram(bodyP.p); gl.uniformMatrix4fv(bodyP.u.uVP, false, vp); gl.uniform3fv(bodyP.u.uEye, eye); gl.uniform1f(bodyP.u.uDim, dim); gl.uniform1f(bodyP.u.uFade, fade); gl.uniform1f(bodyP.u.uFloor, FLOOR); gl.uniform3fv(bodyP.u.uAlb, ENV.alb);
+    gl.useProgram(bodyP.p); gl.uniformMatrix4fv(bodyP.u.uVP, false, vp); gl.uniform3fv(bodyP.u.uEye, eye); gl.uniform1f(bodyP.u.uDim, dim); gl.uniform1f(bodyP.u.uFade, fade); gl.uniform1f(bodyP.u.uFloor, FLOOR); gl.uniform3fv(bodyP.u.uAlb, FIN ? FIN.alb : ENV.alb); if (bodyP.u.uFin) gl.uniform4fv(bodyP.u.uFin, FIN ? [FIN.metal || 0, FIN.wood || 0, FIN.frost || 0, 0] : [0, 0, 0, 0]);
     gl.bindVertexArray(bodyV);
     for (const cb of cubies) {
       const m = cb.M, t = cb.T;
