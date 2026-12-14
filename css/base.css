@@ -41,40 +41,24 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
 #wr-words{left:259px;width:202px;text-align:center}
 #wr-chars{left:499px;width:181px;text-align:right}
 
-/* Twist */
-#f-twist{background:radial-gradient(130% 110% at 16% 0%,#43379c 0%,#2a2170 42%,#19143f 100%)}
-#f-twist::before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 360px 360px,transparent 0 58px,rgba(255,255,255,.07) 58px 60px)}
-#f-twist h2{position:absolute;left:24px;top:28px;margin:0;font:600 74px/1 var(--ui);letter-spacing:-.045em}
-#tw-mark{position:absolute;left:28px;top:128px;width:150px;height:84px}
-#tw-mark i{position:absolute;left:0;width:104px;height:20px;border-radius:10px;background:rgba(236,232,223,.34)}
-#tw-mark i:nth-child(2){top:32px;left:44px;background:var(--pink)}
-#tw-mark i:nth-child(3){top:64px}
-#tw-status{position:absolute;left:259px;top:19px;width:202px;height:202px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-variant-numeric:tabular-nums}
-#tw-status b{font:600 104px/.86 var(--ui);letter-spacing:-.05em}
-#tw-status span{font:500 42px/1 var(--ui);letter-spacing:-.02em;color:#d6cfff}
-#tw-status.ok b{width:96px;height:96px;border-radius:50%;background:var(--mint);margin-bottom:6px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23121116' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 25l8 8 15-17'/%3E%3C/svg%3E")}
-#tw-status.ok span{font-weight:600;font-size:46px;color:var(--cream)}
-#f-twist .key{position:absolute;top:259px;width:202px;height:202px;border-radius:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  font:600 42px/1 var(--ui);letter-spacing:-.035em;color:var(--cream);background:linear-gradient(#7f6cf4,#5c49d6);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -9px 0 rgba(18,10,70,.32),0 10px 22px rgba(14,6,56,.4)}
-#f-twist .key svg{width:76px;height:76px;display:block;flex:none}
-#f-twist .key:hover{filter:brightness(1.08)}
-#f-twist .key:active{box-shadow:inset 0 5px 0 rgba(18,10,70,.35);padding-top:6px}
-#tw-scramble{left:19px;background:linear-gradient(#ffea70,#ffd426)!important;color:var(--ink)!important}
-#tw-undo{left:259px}
-#tw-solve{left:499px}
-#f-twist #tw-sound{left:499px;top:19px;background:rgba(22,12,84,.42);box-shadow:inset 0 0 0 3px rgba(236,232,223,.28)}
-#f-twist #tw-sound svg{width:104px;height:104px}
-#tw-sound[aria-pressed=false] .wave{display:none}
-#tw-sound[aria-pressed=true] .mute{display:none}
-#tw-sound[aria-pressed=false]{color:rgba(236,232,223,.6)!important}
-#tw-slots i{position:absolute;width:92px;height:92px;border-radius:22px;background:rgba(22,12,84,.3);box-shadow:inset 0 0 0 2px rgba(236,232,223,.09)}
-#tw-slots.empty i.mid{display:none}
-#tw-log{margin:0;padding:0;list-style:none}
-#tw-log li{position:absolute;width:92px;height:92px;border-radius:22px;background:#21166e;box-shadow:inset 0 2px 0 rgba(255,255,255,.12);display:grid;place-items:center;font:600 54px/1 var(--ui);letter-spacing:-.03em;color:var(--cream)}
-#tw-log li.last{background:var(--cream);color:#3626a0}
-#tw-log li.none{left:259px;top:499px;width:202px;height:202px;background:none;box-shadow:none;font:500 44px/1.14 var(--ui);letter-spacing:-.03em;color:#d6cfff;text-align:center}
+/* Slide: the 8-puzzle. One plastic key per tile of the face; the gap is a recessed well. */
+#f-slide{background:radial-gradient(130% 110% at 16% 0%,#5a4bd1 0%,#3a2d9c 42%,#1f1757 100%)}
+#f-slide::before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 360px 360px,transparent 0 58px,rgba(255,255,255,.06) 58px 60px)}
+#sd-board .well{position:absolute;width:202px;height:202px;border-radius:44px;background:rgba(16,9,64,.42);box-shadow:inset 0 6px 14px rgba(8,4,40,.45)}
+.sl8{position:absolute;width:202px;height:202px;border-radius:44px;display:grid;place-items:center;font:600 128px/1 var(--ui)!important;letter-spacing:-.05em;color:#3626a0!important;
+  background:linear-gradient(#fbf8f0,#e6e0d0);box-shadow:inset 0 3px 0 #fff,inset 0 -11px 0 rgba(40,24,120,.18),0 12px 22px rgba(10,4,50,.4);
+  transition:left .13s cubic-bezier(.3,.9,.4,1),top .13s cubic-bezier(.3,.9,.4,1),background .2s}
+.sl8:hover{filter:brightness(1.04)}
+.sl8:active{box-shadow:inset 0 3px 0 #fff,inset 0 -5px 0 rgba(40,24,120,.18),0 6px 12px rgba(10,4,50,.4)}
+.sl8 i{position:absolute;right:26px;top:26px;width:20px;height:20px;border-radius:50%;background:rgba(54,38,160,.16);transition:background .2s}
+.sl8.home i{background:var(--mint)}
+#f-slide.won .sl8{background:linear-gradient(#fff07e,#ffd93a);color:var(--ink)!important}
+#f-slide.won .sl8 i{background:var(--ink)}
+#sd-again{position:absolute;width:202px;height:202px;border-radius:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  font:600 40px/1 var(--ui)!important;letter-spacing:-.03em;color:var(--ink)!important;background:linear-gradient(#a6f0dc,#6fd6bd);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -11px 0 rgba(10,70,60,.25),0 12px 22px rgba(10,4,50,.4);opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+#sd-again svg{width:72px;height:72px}
+#f-slide.won #sd-again{opacity:1;transform:none;pointer-events:auto}
 
 /* Draw */
 #f-draw{background:radial-gradient(125% 105% at 22% 6%,#e04a83 0%,#b62a63 46%,#7a1743 100%)}

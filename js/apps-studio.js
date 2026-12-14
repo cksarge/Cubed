@@ -263,33 +263,52 @@
     for (let j = 0; j < N * N; j++) if (mine[j] && near(j).some((q) => open[q])) { flag[j] = 1; cells[j].classList.add('flag'); break; }
   })();
 
-  // ---------------------------------------------------------------- Twist (the cube's own remote control)
-  const log = $('tw-log'), status = $('tw-status'), sound = $('tw-sound');
-  const slots = $('tw-slots'), slotAt = (k) => [240 * ((k % 6) >> 1) + 19 + ((k % 6) & 1) * 110, 499 + ((k / 6) | 0) * 110];
-  for (let k = 0; k < 12; k++) { const i = el('i', ((k % 6) >> 1) === 1 ? 'mid' : null), q = slotAt(k); i.style.left = q[0] + 'px'; i.style.top = q[1] + 'px'; slots.appendChild(i); }
-  function drawLog(d) {
-    log.textContent = '';
-    const list = d && d.log ? d.log.slice(-12) : [];
-    slots.className = list.length ? '' : 'empty';
-    if (!list.length) { log.appendChild(el('li', 'none', 'No moves yet')); }
-    list.forEach((m, i) => { const li = el('li', i === list.length - 1 ? 'last' : null, m), q = slotAt(i); li.style.left = q[0] + 'px'; li.style.top = q[1] + 'px'; log.appendChild(li); });
-    const n = d ? d.moves : 0, ok = !d || d.solved;
-    status.className = ok ? 'ok' : ''; status.textContent = '';
-    status.appendChild(el('b', null, ok ? '' : n)); status.appendChild(el('span', null, ok ? 'Solved' : n === 1 ? 'move' : 'moves'));
+  // ---------------------------------------------------------------- Slide (the classic 8-puzzle: one key per tile of the face)
+  {
+    const face = $('f-slide'), board = $('sd-board'), at = (k) => [240 * (k % 3) + 19, 240 * ((k / 3) | 0) + 19];
+    const keys = [], pos = [0, 1, 2, 3, 4, 5, 6, 7]; let gap = 8, won = false;
+    for (let k = 0; k < 9; k++) { const w = el('div', 'well'), q = at(k); w.style.left = q[0] + 'px'; w.style.top = q[1] + 'px'; board.appendChild(w); }
+    const again = el('button', null); again.id = 'sd-again'; again.type = 'button';
+    again.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 20a15 15 0 1 0 1 10M39 8v12H27"/></svg><span>Again</span>';
+    const place = () => {
+      keys.forEach((b, n) => { const q = at(pos[n]); b.style.left = q[0] + 'px'; b.style.top = q[1] + 'px'; b.classList.toggle('home', pos[n] === n); });
+      const q = at(gap); again.style.left = q[0] + 'px'; again.style.top = q[1] + 'px';
+    };
+    const adj = (a, b) => (Math.abs(a - b) === 3) || (Math.abs(a - b) === 1 && ((a / 3) | 0) === ((b / 3) | 0));
+    function slide(n) {   // slides the tapped key toward the gap, pushing any keys in between (same row or column)
+      if (won) return false;
+      const p = pos[n], sameRow = ((p / 3) | 0) === ((gap / 3) | 0), sameCol = p % 3 === gap % 3;
+      if (!sameRow && !sameCol) return false;
+      const step = sameRow ? (p < gap ? -1 : 1) : (p < gap ? -3 : 3);
+      while (gap !== p) { const from = gap + step, m = pos.indexOf(from); pos[m] = gap; gap = from; }
+      return true;
+    }
+    function shuffle() {
+      let last = -1;
+      for (let i = 0; i < 80 || pos.every((p, n) => p === n); i++) {
+        const opts = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((k) => k !== last && adj(k, gap));
+        const k = opts[(Math.random() * opts.length) | 0], m = pos.indexOf(k); pos[m] = gap; last = gap; gap = k;
+      }
+    }
+    for (let n = 0; n < 8; n++) {
+      const b = el('button', 'sl8'); b.type = 'button'; b.setAttribute('aria-label', 'Tile ' + (n + 1));
+      b.appendChild(document.createTextNode(n + 1)); b.appendChild(el('i'));
+      b.addEventListener('click', () => {
+        const s = snd();
+        if (!slide(n)) { if (s && s.buzz) s.buzz(); return; }
+        if (s && s.pop) s.pop(); place();
+        if (pos.every((p, m) => p === m)) { won = true; face.classList.add('won'); if (s && s.fanfare) s.fanfare(); quest('slide'); }
+      });
+      keys.push(b); board.appendChild(b);
+    }
+    board.appendChild(again);
+    again.addEventListener('click', () => { won = false; face.classList.remove('won'); shuffle(); place(); const s = snd(); if (s && s.whoosh) s.whoosh(); });
+    shuffle(); place();
   }
-  drawLog(null);
-  window.addEventListener('cubechange', (e) => drawLog(e.detail));
-  $('tw-scramble').addEventListener('click', () => { const c = cube(); if (c) c.scramble(); });
-  $('tw-undo').addEventListener('click', () => { const c = cube(); if (c) c.undo(); });
-  $('tw-solve').addEventListener('click', () => { const c = cube(); if (c) c.solve(); });
-  sound.addEventListener('click', () => {
-    const s = snd(); if (!s) return; s.unlock();
-    s.muted = !s.muted; window.dispatchEvent(new Event('soundchange'));
-  });
-  window.addEventListener('soundchange', () => { const s = snd(); sound.setAttribute('aria-pressed', !(s && s.muted)); });
+
   document.getElementById('stage').addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('.key,.ink,#dr-clear'); const s = snd();
-    if (b && s && b !== sound) s.tick();
+    const b = e.target.closest && e.target.closest('.ink,#dr-clear'); const s = snd();
+    if (b && s) s.tick();
   });
 
 })();

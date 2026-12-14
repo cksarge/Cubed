@@ -193,7 +193,7 @@
 
   const canvas = document.getElementById('stage');
   // Face order: +X, -X, +Y, -Y, +Z, -Z
-  let FACES = ['f-beat', 'f-clock', 'f-twist', 'f-mines', 'f-write', 'f-draw'].map((id) => document.getElementById(id));
+  let FACES = ['f-beat', 'f-clock', 'f-slide', 'f-mines', 'f-write', 'f-draw'].map((id) => document.getElementById(id));
   const ALLFACES = [...canvas.querySelectorAll('.face')];
   // Theme colours for the room and the cube's plastic. They ease towards ENVgoal when the cube changes.
   const ENV0 = { bgA: [.115, .140, .270], bgB: [.027, .031, .051], gl1: [.070, .016, .050], gl2: [.014, .040, .085], alb: [.020, .021, .027] };
@@ -765,6 +765,18 @@ void main(){
     return t;
   });
   const dirty = FACES.map(() => true), ready = FACES.map(() => false);
+  // A face whose DOM just changed is re-uploaded every frame for a short while, so its games keep moving on the
+  // cube even when a paint event does not list it (hover, presses and twists all change hit areas, not pictures).
+  const hot = [0, 0, 0, 0, 0, 0];
+  new MutationObserver((list) => {
+    const now = performance.now();
+    for (const m of list) {
+      const t = m.target.nodeType === 1 ? m.target : m.target.parentNode;
+      if (!t || (m.type === 'attributes' && t.classList && t.classList.contains('face'))) continue;   // the engine's own hit-area styles
+      const face = t.closest && t.closest('.face'), f = FACES.indexOf(face);
+      if (f >= 0) { hot[f] = now + 120; invalidate(); }
+    }
+  }).observe(canvas, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'd', 'fill', 'cx', 'cy', 'x1', 'y1', 'x2', 'y2', 'points', 'transform', 'opacity', 'aria-pressed', 'hidden'] });
   function upload(f) {
     if (!HIC.upload(gl, tex[f], FACES[f], TEX)) return;   // no snapshot yet; the next paint event brings one
     gl.generateMipmap(gl.TEXTURE_2D);
@@ -887,7 +899,7 @@ void main(){
     if (!VP) resize();
     let busy = step(Math.min(dt, 0.05));
     if (layout(dt)) busy = true;
-    for (let f = 0; f < 6; f++) if (dirty[f]) upload(f);
+    for (let f = 0; f < 6; f++) { if (hot[f] > now) { dirty[f] = true; busy = true; } if (dirty[f]) upload(f); }
     if (ready.indexOf(false) >= 0 || dirty.indexOf(true) >= 0) busy = true;
     render();
     if (!drag) hover();
