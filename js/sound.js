@@ -15,6 +15,7 @@
     [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0], // bass
     [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]  // bell
   ];
+  var E_style = 'classic';
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var mtof = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
 
@@ -134,8 +135,32 @@
       tone('sine', f * 2.005, t, dec, G(0.3, lp));
     }
 
+    var xyStep = 0, XY = [72, 74, 76, 79, 81, 84, 81, 79, 76, 74];
+    var twists = { // reward styles for the twist sound
+      wood: function (t, q) { // two hollow knocks
+        for (var i = 0; i < q; i++) { var v = rnd(0.95, 1.05), u = t + i * 0.07;
+          tone('sine', 520 * v, u, 0.08, envGain(u, 0.32, 0.001, 0.07, ui), 380 * v, 0.05);
+          tone('triangle', 1180 * v, u, 0.03, F('bandpass', 1400, 3, envGain(u, 0.12, 0.001, 0.025, ui)));
+          noise(u, 0.015, F('bandpass', 2600, 2, envGain(u, 0.08, 0.001, 0.012, ui))); }
+      },
+      bubbly: function (t, q) { // rising blips
+        for (var i = 0; i < q + 1; i++) { var u = t + i * 0.05, f = rnd(380, 520) * (1 + i * 0.25);
+          var g = envGain(u, 0.16, 0.003, 0.07, ui); g.connect(G(0.2, rev));
+          tone('sine', f, u, 0.08, g, f * 2.4, 0.06); }
+      },
+      retro: function (t, q) { // 8-bit zip
+        var g = F('lowpass', 3200, 0.5, envGain(t, 0.06, 0.002, 0.09 * q + 0.03, ui));
+        tone('square', 330, t, 0.1 * q + 0.03, g, 990, 0.08 * q);
+      },
+      xylo: function (t, q) { // walks up and down a little tune
+        for (var i = 0; i < q; i++) { var m = XY[xyStep++ % XY.length], u = t + i * 0.09, f = mtof(m);
+          var g = envGain(u, 0.13, 0.002, 0.35, ui); g.connect(G(0.35, rev));
+          tone('sine', f, u, 0.4, g); tone('sine', f * 4.02, u, 0.08, envGain(u, 0.05, 0.001, 0.06, ui)); }
+      }
+    };
     var fx = {
       twist: function (t, quarters) { // machined "shhk": swept band of noise plus a faint body
+        if (twists[E_style]) return twists[E_style](t, quarters === 2 ? 2 : 1);
         var q = quarters === 2 ? 2 : 1, dur = 0.15 * q, v = rnd(0.92, 1.08);
         var g = ctx.createGain();
         g.gain.setValueAtTime(0.0001, t);
@@ -204,6 +229,57 @@
       },
       fanfare: function (t) {
         [60, 64, 67, 72, 76, 79, 84].forEach(function (m, i) { pluck(t + i * 0.06, mtof(m), 0.09, i === 6 ? 0.9 : 0.3, 0.6); });
+      },
+      // ---- the newer cubes
+      sizzle: function (t, d) { // griddle hiss
+        d = d || 0.5; var g = envGain(t, 0.12, 0.02, d, ui);
+        noise(t, d + 0.1, F('highpass', 3500, 0.6, F('bandpass', 6000, 0.5, g)));
+        for (var i = 0; i < 6; i++) { var u = t + Math.random() * d; noise(u, 0.008, F('highpass', 2500, 1, envGain(u, 0.18, 0.001, 0.006, ui))); }
+      },
+      flip: function (t) { // pan toss
+        var g = envGain(t, 0.22, 0.05, 0.25, ui); var bp = F('bandpass', 300, 1.2, g); sweep(bp.frequency, t, 300, 1600, 0.25); noise(t, 0.32, bp);
+      },
+      splash: function (t, big) {
+        var d = big ? 0.6 : 0.3, g = envGain(t, big ? 0.32 : 0.2, 0.004, d, ui); g.connect(G(0.3, rev));
+        var lp = F('lowpass', 4000, 0.5, g); sweep(lp.frequency, t, 5000, 600, d); noise(t, d + 0.05, lp);
+        for (var i = 0; i < (big ? 5 : 3); i++) { var u = t + 0.03 + Math.random() * d * 0.6, f = rnd(700, 1600); tone('sine', f, u, 0.05, envGain(u, 0.08, 0.002, 0.04, ui), f * 1.8, 0.04); }
+      },
+      drip: function (t, m) { var f = m ? mtof(m) : rnd(900, 1300), g = envGain(t, 0.16, 0.002, 0.12, ui); g.connect(G(0.4, rev)); tone('sine', f, t, 0.14, g, f * 2.2, 0.08); },
+      ping: function (t, m) { // sonar
+        var f = mtof(m || 86), g = envGain(t, 0.14, 0.004, 0.9, ui); g.connect(G(0.9, rev));
+        tone('sine', f, t, 1, g); tone('sine', f * 1.5, t, 0.4, envGain(t, 0.03, 0.004, 0.35, ui));
+      },
+      horn: function (t) { // ship horn
+        var g = envGain(t, 0.2, 0.08, 0.9, ui); g.connect(G(0.4, rev)); var lp = F('lowpass', 500, 1, g);
+        tone('sawtooth', 98, t, 1, lp); tone('sawtooth', 147, t, 1, G(0.6, lp));
+      },
+      ghost: function (t) { // wobbly "ooOOoo"
+        var g = envGain(t, 0.1, 0.25, 0.8, ui); g.connect(G(0.8, rev)); var o = tone('sine', mtof(rnd(67, 74)), t, 1.1, g);
+        var lfo = ctx.createOscillator(); lfo.frequency.value = 6; var d = G(14); lfo.connect(d); d.connect(o.frequency); lfo.start(t); lfo.stop(t + 1.2);
+        o.frequency.setValueAtTime(o.frequency.value * 0.8, t); o.frequency.exponentialRampToValueAtTime(o.frequency.value * 1.2, t + 0.5); o.frequency.exponentialRampToValueAtTime(o.frequency.value * 0.7, t + 1.05);
+      },
+      creak: function (t) { // a door
+        var g = envGain(t, 0.14, 0.05, 0.9, ui); var bp = F('bandpass', 700, 6, g);
+        var o = tone('sawtooth', 38, t, 1, bp, 70, 0.9); sweep(bp.frequency, t, 500, 1300, 0.9);
+      },
+      howl: function (t) {
+        var g = envGain(t, 0.13, 0.35, 1.3, ui); g.connect(G(0.9, rev)); var lp = F('lowpass', 1800, 1, g);
+        var o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(620, t + 0.5); o.frequency.exponentialRampToValueAtTime(400, t + 1.5);
+        o.connect(lp); o.start(t); o.stop(t + 1.7);
+      },
+      bats: function (t) { for (var i = 0; i < 7; i++) { var u = t + i * 0.06 + Math.random() * 0.03, f = rnd(2400, 4200); tone('square', f, u, 0.025, F('highpass', 1800, 1, envGain(u, 0.025, 0.001, 0.02, ui)), f * 0.6, 0.02); } },
+      organ: function (t, m) { // drawbar organ note
+        var f = mtof(m), g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.06, t + 0.02); g.gain.setTargetAtTime(0.0001, t + 0.55, 0.18);
+        g.connect(ui); g.connect(G(0.8, rev)); var lp = F('lowpass', 2600, 0.5, g);
+        [1, 2, 3, 4].forEach(function (h, i) { tone('sine', f * h, t, 1.3, G([1, 0.6, 0.35, 0.2][i], lp)); });
+      },
+      cluck: function (t) { for (var i = 0; i < 3; i++) { var u = t + i * 0.13; tone('square', 900, u, 0.06, F('bandpass', 1200, 4, envGain(u, 0.12, 0.002, 0.05, ui)), 500, 0.05); } },
+      swish: function (t) { var g = envGain(t, 0.16, 0.03, 0.22, ui); var bp = F('bandpass', 1800, 1.4, g); sweep(bp.frequency, t, 900, 3600, 0.22); noise(t, 0.26, bp); },
+      crunch: function (t) { var g = envGain(t, 0.22, 0.002, 0.14, ui); noise(t, 0.16, F('lowpass', 2400, 0.5, F('highpass', 300, 0.5, g))); tone('sine', 120, t, 0.08, envGain(t, 0.2, 0.002, 0.07, ui), 60, 0.06); },
+      sparkle: function (t) { [84, 88, 91, 96].forEach(function (m, i) { var u = t + i * 0.05; bell(u, 0, 0.05, mtof(m)); }); },
+      crackle: function (t) { // a firework burst
+        tone('sine', 70, t, 0.4, envGain(t, 0.3, 0.004, 0.35, ui), 40, 0.3);
+        for (var i = 0; i < 14; i++) { var u = t + 0.25 + Math.random() * 0.7; noise(u, 0.01, F('highpass', 3000, 1, envGain(u, 0.1, 0.001, 0.008, ui))); }
       },
       solved: function (t) { // C major ninth, slow bloom into the reverb
         [48, 55, 64, 71, 74].forEach(function (m, i) {
@@ -337,6 +413,9 @@
     buzz: function () { play('buzz'); },
     whoosh: function () { play('whoosh'); },
     fanfare: function () { play('fanfare'); },
+    get twistStyle() { return E_style; },
+    set twistStyle(v) { E_style = v || 'classic'; },
+    fx: function (name, arg) { play(name, arg); },
     beat: beat,
     // For offline rendering and tests: builds the same graph on any BaseAudioContext.
     _build: build

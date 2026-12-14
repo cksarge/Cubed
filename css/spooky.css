@@ -1,0 +1,149 @@
+/* ================= SPOOKY (cute): slime green, pumpkin orange, fog grey, midnight purple, blood red, bone white ================= */
+.spk{--ink:#24152e;--cream:#fbf5ea}
+.spk [hidden]{display:none!important}
+.spk .tl{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:44px}
+.cdl{position:absolute;top:540px;width:34px;height:110px;border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#efe6d4,#fffaf0 40%,#d9ccb4);box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.cdl::before{content:'';position:absolute;left:8px;top:-40px;width:18px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c2 0 30%,#ffb648 60%,#ff7a1a);box-shadow:0 0 24px 8px rgba(255,190,80,.45);animation:flick 1.3s ease-in-out infinite alternate}
+.cdl::after{content:'';position:absolute;left:6px;top:0;width:10px;height:26px;border-radius:0 0 6px 6px;background:#fffaf0}
+.cdl.big{top:70px;width:44px;height:140px}
+.cdl.big::before{left:11px;width:22px;height:40px;top:-46px}
+@keyframes flick{to{transform:scale(.9,1.08) rotate(3deg)}}
+
+/* Potion Lab: a bubbling cauldron on slime green */
+#f-potion{background:radial-gradient(125% 105% at 22% 6%,#b6f28f 0%,#5cc43f 46%,#1f6e1f 100%)}
+#f-potion::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.18) 2px,transparent 2.6px) 0 0/40px 40px}
+#f-potion.glow::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,200,.6),transparent 60%);animation:pulse 1.2s reverse forwards}
+#po2-want{left:19px;top:19px;background:rgba(20,50,15,.3);color:#f2ffe8;gap:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.2)}
+#po2-want span{font:500 22px/1 var(--ui);opacity:.8}
+#po2-want b{font:600 24px/1 var(--ui);white-space:nowrap}
+#po2-flask{position:relative;width:96px;height:110px}
+#po2-flask::before{content:'';position:absolute;left:36px;top:0;width:24px;height:36px;border-radius:4px;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 3px #fff}
+#po2-tc{position:absolute;left:4px;top:28px;width:88px;height:80px;border-radius:50%;box-shadow:inset 0 0 0 5px #fff,inset 10px -10px 0 rgba(0,0,0,.15),0 0 26px rgba(255,255,255,.4)}
+#po2-res{left:259px;top:19px;color:#103a0c;gap:12px}
+#po2-stars{display:flex;gap:6px}
+#po2-stars i{width:52px;height:52px;background:rgba(10,40,10,.25);clip-path:polygon(50% 0,63% 36%,100% 38%,70% 60%,80% 98%,50% 76%,20% 98%,30% 60%,0 38%,37% 36%);transition:transform .3s}
+#po2-stars i.on{background:#ffe14d;transform:scale(1.15)}
+#po2-say{font:600 26px/1.15 var(--ui);text-align:center}
+#po2-brew{left:499px;top:19px;width:202px;height:202px;--k1:#b48cff;--k2:#7a4ae0;--kt:#fff}
+#po2-empty{left:34px;top:290px;width:172px;height:140px;font-size:28px!important;--k1:#2e2540;--k2:#1a1426;--kt:#d6ffc8;gap:8px!important}
+#po2-empty svg{width:40px;height:40px}
+#po2-drops{left:499px;top:259px;color:#103a0c;gap:4px}
+#po2-n{font:600 72px/1 var(--ui);letter-spacing:-.04em}
+#po2-drops span{font:500 22px/1 var(--ui);opacity:.75}
+#po2-pips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:150px;margin-top:8px;min-height:20px}
+#po2-pips i{width:14px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+#po2-pot{position:absolute;left:200px;top:236px;width:320px;height:240px}
+#po2-pot svg{position:absolute;left:0;top:0;width:320px;height:240px}
+#po2-liq{position:absolute;left:34px;top:38px;width:252px;height:40px;border-radius:50%;z-index:1;background:#342840;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 0 30px rgba(255,255,255,.2);transition:background .35s;overflow:hidden}
+#po2-liq i{position:absolute;bottom:-10px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.35)}
+#f-potion.filled #po2-liq i{animation:blub 1.8s ease-in infinite}
+#po2-liq i:nth-child(1){left:40px}#po2-liq i:nth-child(2){left:110px;animation-delay:.5s!important}#po2-liq i:nth-child(3){left:170px;animation-delay:1s!important}#po2-liq i:nth-child(4){left:210px;animation-delay:1.4s!important}
+@keyframes blub{60%{transform:translateY(-20px);opacity:1}to{transform:translateY(-24px) scale(1.4);opacity:0}}
+#po2-pot.plop #po2-liq{animation:plop .3s}
+@keyframes plop{50%{transform:scale(1.06,.9)}}
+#po2-steam i{position:absolute;top:-30px;width:30px;height:60px;border-radius:50%;background:rgba(255,255,255,.3);filter:blur(6px);animation:steam 2.6s ease-in-out infinite;opacity:0}
+#f-potion.filled #po2-steam i{opacity:1}
+#po2-steam i:nth-child(1){left:90px}#po2-steam i:nth-child(2){left:150px;animation-delay:.8s}#po2-steam i:nth-child(3){left:210px;animation-delay:1.6s}
+@keyframes steam{from{transform:translateY(20px) scale(.6);opacity:0}40%{opacity:.8}to{transform:translateY(-60px) scale(1.2);opacity:0}}
+.bottle{--k1:#f4fff0;--k2:#d6efcc;--kt:#1f4a18;gap:8px!important;font-size:26px!important}
+.bottle svg{width:96px;height:124px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+
+/* Ghost Cups: cauldrons on pumpkin orange */
+#f-cups{background:radial-gradient(125% 105% at 22% 6%,#ffb066 0%,#f0761f 46%,#a8420a 100%)}
+#f-cups::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 22px,transparent 22px 44px)}
+#gc-round,#gc-best{top:19px;background:rgba(80,20,0,.22);color:#fff3e4;gap:4px;box-shadow:inset 0 2px 0 rgba(255,255,255,.2)}
+#gc-round{left:19px}#gc-best{left:499px}
+#gc-round span,#gc-best span{font:500 24px/1 var(--ui);opacity:.8}
+#gc-n,#gc-b{font:600 84px/1 var(--ui);letter-spacing:-.05em}
+#gc-msg{left:259px;top:19px;color:#3a1206;text-align:center}
+#gc-say{font:600 34px/1.1 var(--serif);padding:0 8px}
+#gc-floor{position:absolute;left:19px;top:448px;width:682px;height:24px;border-radius:50%;background:rgba(80,20,0,.25)}
+#gc-ghost{position:absolute;left:0;top:0;width:100px;height:110px;opacity:0;transition:opacity .2s}
+#gc-ghost.show{opacity:1}
+#gc-ghost svg{width:100px;height:110px;animation:bob 1.6s ease-in-out infinite}
+.gcup{position:absolute;left:0;top:0;width:180px;height:180px}
+.gcup svg{width:180px;height:180px;transition:transform .28s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 8px 0 rgba(80,20,0,.3))}
+.gcup.up svg{transform:translateY(-110px) rotate(-8deg)}
+#f-cups.pick .gcup svg{animation:wig 1.2s ease-in-out infinite}
+@keyframes wig{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+#gc-go{left:259px;top:519px;width:202px;height:162px;--k1:#2e2540;--k2:#1a1426;--kt:#ffd9b0}
+
+/* Flashlight: a foggy graveyard */
+#f-flash{background:linear-gradient(#b2b0bc 0%,#8a8896 40%,#5e5c6a 100%)}
+#fl-scene{position:absolute;left:0;top:0;width:720px;height:720px}
+.flg{position:absolute;width:106px;height:116px}
+.flg svg{width:106px;height:116px;animation:bob 1.4s ease-in-out infinite}
+.flg.caught{animation:caught .7s ease-in forwards;z-index:4}
+@keyframes caught{30%{transform:scale(1.3) rotate(-10deg)}to{transform:translateY(-140px) scale(.3) rotate(30deg);opacity:0}}
+#fl-dark{position:absolute;inset:0;pointer-events:none;background:rgba(12,10,22,.6)}
+.fle{position:absolute;width:106px;height:116px;pointer-events:none;animation:bob 1.4s ease-in-out infinite}
+.fle i{position:absolute;top:43px;width:10px;height:14px;border-radius:50%;background:#d9ffef;box-shadow:0 0 10px 3px rgba(160,255,220,.8);animation:glint 1.7s ease-in-out infinite}
+.fle i:first-child{left:33px}.fle i:last-child{left:63px}
+@keyframes glint{0%,100%{opacity:.15}50%{opacity:.85}}
+#fl-cells{position:absolute;inset:0}
+.flc{position:absolute;width:94px;height:94px;border-radius:24px}
+#f-flash.live .flc:active{background:rgba(255,240,190,.1)}
+.chip{position:absolute;top:34px;padding:12px 20px;border-radius:30px;background:rgba(20,18,30,.75);color:#e6e4f0;font:500 26px/1 var(--ui);white-space:nowrap;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.chip b{font-weight:700;color:#d9ffef}
+#fl-score{left:34px}#fl-time{left:540px}
+#fl-mid{left:170px;top:230px;width:380px;height:260px;border-radius:40px;background:rgba(251,245,234,.95);color:var(--ink);gap:10px;box-shadow:0 18px 40px rgba(0,0,0,.4);padding:0 26px;text-align:center}
+#fl-title{font:600 48px/1 var(--serif);letter-spacing:-.02em}
+#fl-sub{font:500 22px/1.25 var(--ui);opacity:.7}
+#fl-go{position:relative;width:180px;height:66px;font-size:32px!important;--k1:#3a3846;--k2:#22202c;--kt:#d9ffef}
+
+/* Pumpkin Carver: midnight purple sky */
+#f-pumpkin{background:radial-gradient(circle,rgba(255,255,255,.55) 1.5px,transparent 2px) 0 0/70px 70px,radial-gradient(circle,rgba(255,255,255,.3) 1px,transparent 1.6px) 35px 20px/50px 50px,radial-gradient(125% 105% at 22% 6%,#6a4ca8 0%,#3a2470 46%,#170c33 100%)}
+#pk-svg{position:absolute;left:60px;top:110px;width:600px;height:560px;filter:drop-shadow(0 18px 20px rgba(10,0,30,.5))}
+#pk-cut path{fill:#2a1030;transition:fill .3s}
+#f-pumpkin.lit #pk-cut path{fill:#ffd23f}
+#pk-glow{fill:#ffae00;transition:opacity .3s}
+#f-pumpkin.lit #pk-glow{opacity:1;animation:candle 1.4s ease-in-out infinite alternate}
+@keyframes candle{from{opacity:.75}to{opacity:1}}
+.pks{position:absolute;border-radius:40px}
+.pks:hover{background:rgba(255,255,255,.08)}
+#pk-b0{left:178px;top:296px;width:144px;height:128px}#pk-b1{left:398px;top:296px;width:144px;height:128px}#pk-b2{left:314px;top:420px;width:92px;height:66px}#pk-b3{left:200px;top:492px;width:320px;height:118px}
+.pkk{top:30px;width:170px;height:130px;font-size:26px!important;gap:6px!important;--k1:#fbf5ea;--k2:#e8dcc8;--kt:#3a2470}
+.pkk svg{width:40px;height:46px}
+#pk-light{left:30px}#pk-rand{left:520px}
+#f-pumpkin.lit #pk-light{--k1:#ffe14d;--k2:#ffbf1a}
+#pk-hint{position:absolute;left:0;top:672px;width:720px;text-align:center;font:500 24px/1 var(--ui);color:rgba(255,240,220,.75);pointer-events:none}
+
+/* Crystal Ball: a fortune teller's red velvet */
+#f-ball{background:radial-gradient(125% 105% at 22% 6%,#e0434f 0%,#a5142a 46%,#4d0613 100%)}
+#cb-cloth{position:absolute;left:0;top:470px;width:720px;height:250px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 30px,rgba(255,255,255,.05) 30px 60px),linear-gradient(#7a0d22,#4d0613);border-radius:50% 50% 0 0/40px 40px 0 0}
+#cb-stand{position:absolute;left:250px;top:420px;width:220px;height:150px;background:linear-gradient(90deg,#b8862a,#ffe08a 45%,#c9952a);clip-path:polygon(18% 0,82% 0,100% 70%,100% 100%,0 100%,0 70%);border-radius:10px}
+#cb-ball{position:absolute;left:180px;top:80px;width:360px;height:360px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 55%,#e9e0ff 0%,#a98af0 35%,#5a2a9a 75%,#2a0f4a 100%);box-shadow:0 0 60px rgba(200,170,255,.45),inset 0 -20px 40px rgba(20,0,40,.5)}
+#cb-ball u{position:absolute;left:66px;top:46px;width:90px;height:50px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(4px);transform:rotate(-30deg)}
+.mist{position:absolute;inset:-40px;border-radius:50%;opacity:.55;transition:opacity .5s}
+.mist.a{background:radial-gradient(circle at 30% 40%,rgba(255,120,200,.7),transparent 40%);animation:swirl 9s linear infinite}
+.mist.b{background:radial-gradient(circle at 70% 60%,rgba(120,220,255,.7),transparent 40%);animation:swirl 12s linear infinite reverse}
+.mist.c{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.6),transparent 35%);animation:swirl 7s linear infinite}
+#f-ball.ask .mist{opacity:1;animation-duration:1.2s}
+@keyframes swirl{to{transform:rotate(360deg)}}
+#cb-ans{position:absolute;left:40px;top:120px;width:280px;height:120px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 34px/1.15 var(--serif);color:#fff;text-shadow:0 0 18px rgba(80,0,120,.9),0 2px 0 rgba(60,0,90,.6);transition:opacity .4s,transform .4s}
+#cb-ans.fade{opacity:0;transform:scale(.8)}
+#cb-tip{position:absolute;left:60px;top:612px;width:600px;text-align:center;font:500 26px/1.2 var(--ui);color:#ffd9dd;pointer-events:none}
+
+/* Haunted Organ: bone white */
+#f-organ{background:radial-gradient(125% 105% at 22% 6%,#fffbf0 0%,#efe4cc 46%,#c9b48e 100%)}
+#og-pipes{position:absolute;left:0;top:0;width:720px;height:240px}
+.pp{fill:#c9a24a;transition:fill .15s,filter .15s}
+.pp.on{fill:#ffe14d;filter:drop-shadow(0 0 10px #ffe14d)}
+#og-notes{position:absolute;inset:0;pointer-events:none}
+.ogn{position:absolute;width:70px;height:78px;animation:ogn 1.8s ease-out forwards}
+.ogn svg{width:70px;height:78px}
+@keyframes ogn{from{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}to{transform:translateY(-300px) translateX(30px) scale(1);opacity:0}}
+.ogfx{top:259px;width:202px;height:202px;--k1:#4a2f5a;--k2:#2a1638;--kt:#fbf5ea;font-size:32px!important;gap:10px!important}
+.ogfx svg{width:84px;height:84px}
+#og-door{left:19px}#og-wolf{left:259px}#og-bats{left:499px}
+.ogk{position:absolute;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px;background:linear-gradient(#fffdf6,#eadfc8);color:#3a2440;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -9px 0 rgba(0,0,0,.12),0 8px 16px rgba(80,50,20,.25)}
+.ogk.dk{background:linear-gradient(#3a2a40,#1e1424);color:#fbf5ea;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),inset 0 -9px 0 rgba(0,0,0,.3),0 8px 16px rgba(40,20,10,.35)}
+.ogk b{font:600 40px/1 var(--serif)}
+.ogk:active{box-shadow:inset 0 6px 0 rgba(0,0,0,.2);transform:translateY(3px)}
+.batfly{position:absolute;left:-80px;top:150px;width:900px;height:120px;pointer-events:none;animation:bats 1.6s linear forwards}
+.batfly i{position:absolute;width:56px;height:24px;background:#2a1638;clip-path:polygon(0 30%,20% 0,35% 40%,50% 20%,65% 40%,80% 0,100% 30%,75% 100%,50% 70%,25% 100%);animation:flap .15s infinite alternate}
+.batfly i:nth-child(1){top:0}.batfly i:nth-child(2){top:50px;left:60px}.batfly i:nth-child(3){top:20px;left:130px}
+@keyframes bats{to{transform:translateX(820px) translateY(-60px)}}
+@keyframes flap{to{transform:scaleY(.5)}}

@@ -1,0 +1,132 @@
+/* ================= SNOW DAY: ice blue, white, berry red, navy, pine green, aurora violet ================= */
+.snw{--ink:#1d2a4a;--cream:#fbfdff}
+.snw [hidden]{display:none!important}
+.snw .tl{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:44px}
+.chip2{position:absolute;top:19px;height:86px;width:202px;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:8px;font:500 26px/1 var(--ui);white-space:nowrap;
+  background:rgba(255,255,255,.55);color:var(--ink);box-shadow:inset 0 2px 0 #fff,0 6px 14px rgba(20,60,110,.15)}
+.chip2 b{font-weight:700}
+
+/* Penguin Slide: an ice rink */
+#f-penguin{background:radial-gradient(125% 105% at 22% 6%,#d8f3ff 0%,#86cdf2 46%,#2f86c0 100%)}
+#pg-lvl{left:19px;justify-content:space-between;padding:0 6px}
+#pg-lvl button{width:52px;height:64px;border-radius:20px;font:600 44px/1 var(--ui);color:var(--ink)}
+#pg-lvl button:disabled{opacity:.25;cursor:default}
+#pg-mv{left:259px;flex-direction:column;gap:6px}
+#pg-mv small{font:500 18px/1 var(--ui);opacity:.65}
+#pg-reset{left:499px;top:19px;width:202px;height:86px;font-size:30px!important;--k1:#1d2a4a;--k2:#0f1830;--kt:#fff}
+.ice{position:absolute;width:94px;height:94px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(220,242,255,.55));box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 rgba(40,110,170,.18)}
+.ice::after{content:'';position:absolute;left:14px;top:12px;width:30px;height:6px;border-radius:3px;background:rgba(255,255,255,.8);transform:rotate(-20deg)}
+.ice.rock{background:rgba(40,90,140,.2);box-shadow:none}
+.ice.rock::after,.ice.fish::after{display:none}
+.ice svg{position:absolute;inset:0;width:94px;height:94px}
+.ice.fish svg{animation:bob 1.6s ease-in-out infinite}
+#pg-pen{position:absolute;left:0;top:0;width:100px;height:110px;pointer-events:none;transition:transform .3s cubic-bezier(.3,0,.4,1)}
+#pg-pen svg{width:100px;height:110px;transition:transform .2s}
+#pg-pen.flip svg{transform:scaleX(-1)}
+#pg-pen.huh svg{animation:kshk .3s}
+#pg-win{position:absolute;left:170px;top:280px;width:380px;height:160px;border-radius:40px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 18px 40px rgba(20,60,110,.35);opacity:0;transform:scale(.6);transition:all .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+#pg-win b{font:600 54px/1 var(--serif)}#pg-win span{font:500 26px/1 var(--ui);opacity:.7}
+#f-penguin.won #pg-win{opacity:1;transform:none}
+
+/* Ski Slalom: a white slope */
+#f-ski{background:radial-gradient(125% 105% at 22% 6%,#ffffff 0%,#eef4fb 46%,#c4d6ec 100%)}
+#sk-snow{position:absolute;inset:0;background:repeating-linear-gradient(170deg,transparent 0 60px,rgba(160,190,230,.12) 60px 64px)}
+.sktree{position:absolute;width:80px;height:110px}
+.sktree svg{width:80px;height:110px}
+#sk-gates,#sk-trail{position:absolute;inset:0}
+#sk-trail i{position:absolute;width:40px;height:30px;border-left:4px solid rgba(140,170,210,.45);border-right:4px solid rgba(140,170,210,.45)}
+.gate{position:absolute;top:0;width:190px;height:80px}
+.gate i{position:absolute;top:0;width:12px;height:80px;border-radius:6px;background:#e8303a;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.gate i:first-child{left:0}.gate i:nth-child(2){right:0}
+.gate u{position:absolute;left:12px;right:12px;top:6px;height:30px;background:repeating-linear-gradient(90deg,#e8303a 0 20px,#fff 20px 40px);opacity:.9;border-radius:4px}
+.gate.blue i{background:#2f6fdf}.gate.blue u{background:repeating-linear-gradient(90deg,#2f6fdf 0 20px,#fff 20px 40px)}
+.gate.ok u{background:#3cb87a}
+#sk-skier{position:absolute;left:0;top:0;width:100px;height:120px;pointer-events:none;transform:translate(310px,96px)}
+#sk-skier svg{width:100px;height:120px}
+#sk-skier.crash svg{animation:tumble .7s ease-out forwards}
+@keyframes tumble{to{transform:rotate(200deg) translateY(-30px);opacity:.6}}
+.skz{position:absolute;top:240px;width:240px;height:480px}
+.skz i{position:absolute;left:84px;top:340px;width:72px;height:72px;border-radius:50%;background:rgba(29,42,74,.1);color:rgba(29,42,74,.5);font:600 56px/66px var(--ui);font-style:normal;text-align:center}
+#sk-l{left:0}#sk-r{left:480px}
+#sk-score{left:259px;top:619px;height:70px}
+#sk-card{left:170px;top:250px;width:380px;height:300px;border-radius:44px;background:rgba(255,255,255,.96);color:var(--ink);gap:12px;padding:0 26px;text-align:center;box-shadow:0 18px 40px rgba(20,60,110,.25);z-index:3}
+#sk-title{font:600 50px/1 var(--serif);letter-spacing:-.02em}
+#sk-sub{font:500 24px/1.25 var(--ui);opacity:.7}
+#sk-go{position:relative;width:170px;height:70px;font-size:34px!important;--k1:#e8303a;--k2:#b81a26;--kt:#fff}
+
+/* Snowball Toss: berry red */
+#f-toss{background:radial-gradient(125% 105% at 22% 6%,#ff7b8b 0%,#d81e4a 46%,#7d0a26 100%)}
+#f-toss::before{content:'';position:absolute;left:0;top:200px;width:720px;height:520px;background:linear-gradient(#fff,#eaf2ff);border-radius:50% 50% 0 0/40px 40px 0 0}
+#ts-fence{position:absolute;left:0;top:150px;width:720px;height:56px;background:repeating-linear-gradient(90deg,#a8692a 0 18px,transparent 18px 60px),linear-gradient(transparent 14px,#c98a4a 14px 24px,transparent 24px 36px,#c98a4a 36px 46px,transparent 46px)}
+#ts-tgt{position:absolute;left:0;top:28px;width:150px;height:150px}
+#ts-tgt svg{width:150px;height:150px;filter:drop-shadow(0 8px 0 rgba(80,0,20,.25))}
+#ts-tgt.hit svg{animation:hit .38s}
+@keyframes hit{30%{transform:rotate(-14deg) scale(.9)}60%{transform:rotate(10deg)}}
+#ts-aims i{position:absolute;top:300px;width:60px;height:60px;border-radius:50%;border:4px dashed rgba(216,30,74,.35)}
+#ts-aims i:nth-child(1){left:90px}#ts-aims i:nth-child(2){left:330px}#ts-aims i:nth-child(3){left:570px}
+#ts-aims i.on{animation:aim .4s}
+@keyframes aim{50%{transform:scale(1.3);border-color:#d81e4a}}
+.ball{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe8f6);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.ball.splat{animation:splat .6s forwards}
+@keyframes splat{to{box-shadow:0 0 0 20px rgba(255,255,255,0);opacity:0}}
+#ts-balls{position:absolute;inset:0;pointer-events:none;z-index:2}
+#ts-kid{position:absolute;left:280px;top:520px;width:160px;height:180px;pointer-events:none}
+#ts-hits{left:19px;top:499px;background:rgba(216,30,74,.12);color:#7d0a26;gap:4px}
+#ts-n{font:600 80px/1 var(--ui);letter-spacing:-.05em}
+#ts-hits span{font:500 24px/1 var(--ui);opacity:.75}
+#ts-best{font:500 22px/1 var(--ui);opacity:.65}
+#ts-side{left:499px;top:499px;gap:14px}
+#ts-left{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:170px}
+#ts-left i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cbd8ee);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+#ts-go{position:relative;width:170px;height:70px;font-size:32px!important;--k1:#d81e4a;--k2:#a8102f;--kt:#fff}
+.tsz{position:absolute}
+#ts-say{position:absolute;left:60px;top:410px;width:600px;text-align:center;font:600 26px/1.25 var(--ui);color:#7d0a26;pointer-events:none}
+
+/* Snowflake Maker: navy paper-craft */
+#f-flake{background:radial-gradient(125% 105% at 22% 6%,#3a55a8 0%,#1a2d6e 46%,#070f30 100%)}
+#f-flake::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.3) 1.5px,transparent 2px) 0 0/50px 50px}
+#fk-info{left:19px;top:19px;width:442px;height:110px;align-items:flex-start!important;padding-left:20px;color:#eaf0ff;gap:8px}
+#fk-info>b{font:600 40px/1 var(--serif);letter-spacing:-.02em}
+#fk-info span{font:500 24px/1 var(--ui);opacity:.75}
+#fk-svg{position:absolute;left:0;top:0;width:720px;height:720px;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,20,.4))}
+#fk-open{transition:none}
+.fkd{position:absolute;width:52px;height:52px;border-radius:50%;border:4px dashed rgba(42,80,180,.55);background:rgba(255,255,255,.15)}
+.fkd.on{border:4px solid #ff5d8f;background:rgba(255,93,143,.12)}
+.fkk{left:499px;width:202px;height:202px;font-size:36px!important}
+#fk-unfold{top:19px;--k1:#ffe14d;--k2:#ffc21a;--kt:#1a2d6e}
+#fk-rand{top:259px;--k1:#b9a9ff;--k2:#8d78ff;--kt:#fff}
+#fk-clear{top:499px;--k1:#fbfdff;--k2:#d9e4f6;--kt:#1a2d6e}
+#f-flake.open #fk-fold,#f-flake.open #fk-dots,#f-flake.open #fk-info,#f-flake.open #fk-rand,#f-flake.open #fk-clear{visibility:hidden}
+#f-flake:not(.open) #fk-open{display:none}
+#f-flake.open #fk-unfold{left:519px;top:539px;width:162px;height:142px}
+
+/* Snowman: pine green night with falling snow */
+#f-snowman{background:radial-gradient(125% 105% at 22% 6%,#5cc08a 0%,#2c6e49 46%,#0f331e 100%)}
+#sm-flakes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#sm-flakes i{position:absolute;top:-20px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.8;animation:fall 7s linear infinite}
+@keyframes fall{to{transform:translateY(760px) translateX(40px)}}
+#f-snowman:not(.blizzard) #sm-flakes i:nth-child(n+14){display:none}
+#f-snowman.blizzard #sm-flakes i{animation-duration:2.2s!important}
+#sm-svg{position:absolute;left:160px;top:10px;width:400px;height:700px;filter:drop-shadow(0 10px 10px rgba(0,30,10,.3))}
+#sm-svg.wig{animation:wig .4s}
+.smk{width:164px;height:164px;font-size:26px!important;gap:8px!important;--k1:#fbfdff;--k2:#d9e4f6;--kt:#1f4a32}
+#sm-b0,#sm-b1,#sm-b2{left:38px}#sm-b3,#sm-b4,#sm-b5{left:518px}
+#sm-b0,#sm-b3{top:38px}#sm-b1,#sm-b4{top:278px}#sm-b2,#sm-b5{top:518px}
+#sm-b5{--k1:#ffe14d;--k2:#ffc21a;--kt:#1f4a32;text-align:center}
+
+/* Aurora: violet night */
+#f-aurora{background:radial-gradient(125% 105% at 50% 0%,#8a6cff 0%,#3a2a9a 46%,#120a3a 100%)}
+#au-stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+#au-sky{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.ribbon{position:absolute;height:240px;transform:rotate(var(--t));animation:rib 6.5s ease-out forwards}
+.ribbon i{position:absolute;left:0;right:0;height:60px;border-radius:50%;filter:blur(10px);background:linear-gradient(90deg,transparent,rgba(var(--c),.85) 30%,rgba(var(--c),.95) 50%,rgba(var(--c),.85) 70%,transparent);animation:wave 3s ease-in-out infinite alternate}
+.ribbon i:nth-child(1){top:40px}.ribbon i:nth-child(2){top:90px;opacity:.6;animation-delay:-1s}.ribbon i:nth-child(3){top:130px;opacity:.35;height:90px;animation-delay:-2s}
+@keyframes rib{from{opacity:0;transform:rotate(var(--t)) scaleX(.3)}15%{opacity:1;transform:rotate(var(--t)) scaleX(1)}70%{opacity:.9}to{opacity:0;transform:rotate(var(--t)) translateY(-40px) scaleX(1.1)}}
+@keyframes wave{to{transform:translateX(30px) skewX(-18deg) scaleY(1.4)}}
+#au-land{position:absolute;left:0;top:0;width:720px;height:720px;pointer-events:none}
+#au-cells{position:absolute;inset:0}
+.auc{position:absolute;width:94px;height:94px;border-radius:50%}
+#au-tip{position:absolute;left:60px;top:240px;width:600px;text-align:center;font:600 34px/1.2 var(--serif);color:rgba(255,255,255,.85);pointer-events:none;text-shadow:0 2px 12px rgba(40,0,80,.6)}
+.smk svg{width:58px;height:58px}
+.ribbon.keep{animation:none;opacity:.45}
