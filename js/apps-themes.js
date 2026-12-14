@@ -199,6 +199,7 @@
       snd(won ? 'fanfare' : 'boom'); if (won) quest('stack');
     }
     $('stk-btn').addEventListener('click', () => {
+      const C = window.Cube; if (C && C.busy && C.busy()) return;   // the release of a twist is never a drop
       if (!run) { start(); return; }
       const mine = new Set(); for (let x = pos; x < pos + width; x++) mine.add(x);
       const below = locked[row + 1]; const keep = new Set([...mine].filter((x) => !below || below.has(x)));

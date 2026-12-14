@@ -164,6 +164,9 @@ body.in-menu #hud,body.in-menu #tools,body.in-menu #race{visibility:hidden}
 .sc-cube li.done{color:#8f8ea3;text-decoration:line-through}
 .sc-cube li.done i{background:#ffd54a;color:#5a3d00}.sc-cube li.done i svg{opacity:1}
 .sc-cube.locked ul{opacity:.45}
+#st-foot{display:flex;justify-content:flex-end;margin-top:18px}
+#st-reset{color:#c9c8d8}
+#st-reset.armed{color:#fff;background:linear-gradient(#ff6b7d,#d8324a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -5px 0 rgba(0,0,0,.25),0 8px 20px rgba(216,50,74,.35)}
 @media (max-width:640px){#st-list{grid-template-columns:1fr}}
 
 /* the shelf of cubes */
