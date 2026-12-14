@@ -45,3 +45,7 @@ The cube is drawn with the browser's **HTML-in-Canvas** feature, so it needs **C
 - `js/game.js`: main menu, themes, quests, stars, races, rewards
 - `media/`: face thumbnails and cube pictures for the menus
 - `js/unsupported.js`: fallback page for browsers without HTML-in-Canvas
+
+## Test mode
+
+To try everything without earning stars, open the browser console and type `no_fun_mode = true`. Every cube, reward and gold quest unlocks, on a separate save, so your real progress is untouched. Type `no_fun_mode = false`, or click the yellow **Test mode** badge, to go back.
