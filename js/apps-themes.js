@@ -28,7 +28,7 @@
     });
     let score = 0, left = 0, run = false, timer = 0, spawner = 0, best = store('whack') || 0;
     const info = $('wh-info'), go = $('wh-go');
-    info.textContent = best ? 'best ' + best : '30 sec';
+    info.textContent = best ? 'Best ' + best : '30 sec';
     const peek = (on) => moles.forEach((m, i) => m.classList.toggle('peek', on && (i === 1 || i === 4 || i === 6)));
     peek(true);
     function spawn() {
@@ -43,7 +43,7 @@
       if (left <= 0) {
         run = false; clearInterval(timer); clearTimeout(spawner); moles.forEach((m) => m.classList.remove('up'));
         if (score > best) { best = score; store('whack', best); }
-        info.textContent = 'best ' + best; go.textContent = 'Again'; go.hidden = false; peek(true); snd(score >= 15 ? 'win' : 'beep');
+        info.textContent = 'Best ' + best; go.textContent = 'Again'; go.hidden = false; peek(true); snd(score >= 15 ? 'win' : 'beep');
         if (score >= 15) quest('whack');
       }
     }
@@ -55,7 +55,7 @@
 
   // ---- Echo (a nine-note memory game)
   (function () {
-    const COLORS = ['#ff3df0', '#2ef2ff', '#ffe600', '#9dff3d', '#ff8a3d', '#9b7bff', '#ff5d6c', '#4dffb8'], NOTES = [60, 62, 64, 67, 69, 72, 74, 76];
+    const COLORS = ['#ff5d8f', '#4de8ff', '#ffe14d', '#7fe0c8', '#ff8a3d', '#8d78ff', '#ff6b5b', '#a6e36b'], NOTES = [60, 62, 64, 67, 69, 72, 74, 76];
     const pads = [];
     RING.forEach(([r, c], i) => {
       const p = at(btn('epad', 'Pad ' + (i + 1)), T(c) + 6, T(r) + 6); p.style.setProperty('--c', COLORS[i]);
@@ -63,13 +63,13 @@
     });
     let seq = [], pos = 0, mode = 'idle', timers = [], best = store('echo') || 0;
     const lv = $('ec-lv'), say = $('ec-say'), go = $('ec-go');
-    if (best) say.textContent = 'best ' + best;
+    if (best) say.textContent = 'Best ' + best;
     function flash(i, ms) { pads[i].classList.add('lit'); snd('chime', NOTES[i]); timers.push(setTimeout(() => pads[i].classList.remove('lit'), ms || 300)); }
     function show() {
-      mode = 'show'; say.textContent = 'watch'; lv.textContent = seq.length;
+      mode = 'show'; say.textContent = 'Watch'; lv.textContent = seq.length;
       const gap = Math.max(320, 560 - seq.length * 25);
       seq.forEach((i, k) => timers.push(setTimeout(() => flash(i, gap * 0.6), 500 + k * gap)));
-      timers.push(setTimeout(() => { mode = 'play'; pos = 0; say.textContent = 'your turn'; }, 500 + seq.length * gap));
+      timers.push(setTimeout(() => { mode = 'play'; pos = 0; say.textContent = 'Your turn'; }, 500 + seq.length * gap));
     }
     function press(i) {
       if (mode !== 'play') { if (mode === 'idle') flash(i, 200); return; }
@@ -77,7 +77,7 @@
       if (seq[pos] !== i) {
         mode = 'idle'; snd('buzz'); const reached = seq.length - 1;
         if (reached > best) { best = reached; store('echo', best); }
-        say.textContent = 'oops! best ' + best; lv.textContent = reached; go.textContent = 'Again'; go.hidden = false; return;
+        say.textContent = 'Oops! Best ' + best; lv.textContent = reached; go.textContent = 'Again'; go.hidden = false; return;
       }
       if (++pos === seq.length) {
         mode = 'wait'; if (seq.length >= 6) quest('echo');
@@ -89,13 +89,13 @@
 
   // ---- Tic-Tac-Toe against a beatable computer
   (function () {
-    const X = '<svg viewBox="0 0 100 100"><path d="M18 18L82 82M82 18L18 82" stroke="#ff3df0" stroke-width="16" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #ff3df0)"/></svg>';
-    const O = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" stroke="#2ef2ff" stroke-width="16" fill="none" style="filter:drop-shadow(0 0 10px #2ef2ff)"/></svg>';
+    const X = '<svg viewBox="0 0 100 100"><path d="M18 18L82 82M82 18L18 82" stroke="#15131a" stroke-width="15" stroke-linecap="round"/></svg>';
+    const O = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" stroke="#e0336c" stroke-width="15" fill="none"/></svg>';
     const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
     const cells = []; let b, over, busy, score = store('tic') || { w: 0, l: 0, d: 0 };
     for (let i = 0; i < 9; i++) { const c = at(btn('ttt', 'Square ' + (i + 1)), T(i % 3), T((i / 3) | 0)); c.addEventListener('click', () => play(i)); $('tt-grid').appendChild(c); cells.push(c); }
     function winner(bd) { for (const L of LINES) if (bd[L[0]] && bd[L[0]] === bd[L[1]] && bd[L[1]] === bd[L[2]]) return L; return null; }
-    function reset() { b = Array(9).fill(''); over = false; busy = false; cells.forEach((c) => { c.className = 'ttt'; c.innerHTML = ''; }); cells[4].innerHTML = '<span><b>You are X</b>tap any square</span>'; }
+    function reset() { b = Array(9).fill(''); over = false; busy = false; cells.forEach((c) => { c.className = 'ttt'; c.innerHTML = ''; }); cells[4].innerHTML = '<span><b>You’re X</b>Tap any<br>square</span>'; }
     function put(i, who) { b[i] = who; cells[i].innerHTML = who === 'x' ? X : O; snd('note', who === 'x' ? 72 : 67); }
     function finish(L, who) {
       over = true;
@@ -104,8 +104,8 @@
       store('tic', score);
       const head = who === 'x' ? 'You win!' : who === 'o' ? 'CPU wins' : 'Draw';
       let k = 0;
-      b.forEach((v, i) => { if (!v) { cells[i].innerHTML = k++ ? '<span>tap to<br>play again</span>' : '<span><b>' + head + '</b>' + score.w + '&ndash;' + score.l + '&ndash;' + score.d + '</span>'; } });
-      if (!k) { const i = L ? [0, 1, 2, 3, 4, 5, 6, 7, 8].find((j) => L.indexOf(j) < 0) : 4; cells[i].innerHTML = '<span><b>' + head + '</b>tap to replay</span>'; cells[i].classList.remove('win'); }
+      b.forEach((v, i) => { if (!v) { cells[i].innerHTML = k++ ? '<span>Tap to<br>play again</span>' : '<span><b>' + head + '</b>' + score.w + '&ndash;' + score.l + '&ndash;' + score.d + '</span>'; } });
+      if (!k) { const i = L ? [0, 1, 2, 3, 4, 5, 6, 7, 8].find((j) => L.indexOf(j) < 0) : 4; cells[i].innerHTML = '<span><b>' + head + '</b>Tap to replay</span>'; cells[i].classList.remove('win'); }
     }
     function cpu() {
       const free = b.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
@@ -127,14 +127,14 @@
 
   // ---- Lucky Slots
   (function () {
-    const SYM = [['7', '#ff3df0'], ['★', '#ffb000'], ['♥', '#ff3d5e'], ['♦', '#2ec8e0'], ['♣', '#36c25a'], ['●', '#7a4dff']];
+    const SYM = [['7', '#e0336c'], ['★', '#ffb000'], ['♥', '#ff3d5e'], ['♦', '#2ec8e0'], ['♣', '#36c25a'], ['●', '#7a4dff']];
     const reels = [0, 1, 2].map((c) => { const r = at(el('div', 'reel'), T(c) + 6, 265); for (let k = 0; k < 3; k++) r.appendChild(el('span')); $('sl-reels').appendChild(r); return r; });
     let coins = store('coins'); if (coins == null) coins = 25;
     let bet = 1, spinning = false; const vals = [0, 1, 2];
     const coinsEl = $('sl-coins').firstChild, lastEl = $('sl-last').firstChild, spin = $('sl-spin');
     const showSym = (r, i) => { [i + 5, i, i + 1].forEach((k, n) => { const sp = reels[r].children[n], q = SYM[k % 6]; sp.textContent = q[0]; sp.style.color = q[1]; }); vals[r] = i; };
     [0, 1, 2].forEach((r) => showSym(r, (r + 1) % 6));
-    function paint() { coinsEl.textContent = coins; spin.textContent = coins < bet ? (coins ? 'Bet less' : 'Refill') : 'SPIN'; store('coins', coins); }
+    function paint() { coinsEl.textContent = coins; spin.textContent = coins < bet ? (coins ? 'Bet less' : 'Refill') : 'Spin'; store('coins', coins); }
     $('sl-bet').addEventListener('click', () => { if (spinning) return; bet = bet % 3 + 1; $('sl-bet').textContent = 'Bet ' + bet; paint(); });
     spin.addEventListener('click', () => {
       if (spinning) return;
@@ -165,24 +165,26 @@
     const b = $('rx-btn'); let state = 'idle', t0 = 0, timer = 0, times = [], best = store('reflex') || 0;
     if (best) $('rx-best').textContent = best;
     const set = (cls, html) => { b.className = cls; b.innerHTML = html; };
-    b.addEventListener('pointerdown', () => {
-      if (state === 'wait') { clearTimeout(timer); state = 'idle'; set('', 'Too soon!<small>tap to try again</small>'); snd('buzz'); return; }
+    let pressAt = 0;   // the reaction is timed from the press; the result is taken on release, which a twist cancels
+    b.addEventListener('pointerdown', () => { pressAt = performance.now(); });
+    b.addEventListener('click', () => {
+      if (state === 'wait') { clearTimeout(timer); state = 'idle'; set('', 'Too soon!<small>Tap to try again</small>'); snd('buzz'); return; }
       if (state === 'go') {
-        const ms = Math.round(performance.now() - t0); state = 'idle';
+        const ms = Math.max(1, Math.round((pressAt > t0 ? pressAt : performance.now()) - t0)); state = 'idle';
         times.push(ms); if (times.length > 5) times.shift();
         if (!best || ms < best) { best = ms; store('reflex', best); $('rx-best').textContent = best; }
         $('rx-last').textContent = ms; $('rx-avg').textContent = Math.round(times.reduce((a, c) => a + c, 0) / times.length);
-        set('', ms + ' ms<small>' + (ms < 250 ? 'lightning fast!' : ms < 350 ? 'great reflexes' : 'tap to go again') + '</small>');
+        set('', ms + ' ms<small>' + (ms < 250 ? 'Lightning fast!' : ms < 350 ? 'Great reflexes' : 'Tap to go again') + '</small>');
         snd(ms < 350 ? 'win' : 'tick'); if (ms < 350) quest('reflex'); return;
       }
       state = 'wait'; set('wait', 'Wait for it…'); snd('tick');
-      timer = setTimeout(() => { state = 'go'; set('go', 'TAP!'); t0 = performance.now(); snd('beep', 88); }, 1200 + Math.random() * 2600);
+      timer = setTimeout(() => { state = 'go'; set('go', 'Tap!'); t0 = performance.now(); snd('beep', 88); }, 1200 + Math.random() * 2600);
     });
   })();
 
   // ---- Stacker
   (function () {
-    const N = 6, cells = [], COLORS = ['#ff3df0', '#ff8a3d', '#ffe600', '#9dff3d', '#2ef2ff', '#9b7bff'];
+    const N = 6, cells = [], COLORS = ['#ffe14d', '#7fe0c8', '#4de8ff', '#b9a9ff', '#ffb48a', '#fbf6ec'];
     for (let i = 0; i < 36; i++) { const c = at(el('i', 'sc' + (i < 6 ? ' goal' : '')), G6(i % 6), G6((i / 6) | 0)); $('stk-cells').appendChild(c); cells.push(c); }
     let row, pos, dir, width, run = false, timer = 0, locked;
     const msg = $('stk-msg');
@@ -193,7 +195,7 @@
     function start() { row = 5; pos = 0; dir = 1; width = 3; locked = {}; run = true; msg.hidden = true; clearInterval(timer); timer = setInterval(move, 190); paint(); snd('coin'); }
     function end(won) {
       run = false; clearInterval(timer); msg.hidden = false;
-      msg.firstChild.textContent = won ? 'YOU WIN!' : 'GAME OVER'; msg.lastChild.textContent = won ? 'tap to play again' : 'reached row ' + (6 - row) + ' · tap to retry';
+      msg.firstChild.textContent = won ? 'You win!' : 'Game over'; msg.lastChild.textContent = won ? 'Tap to play again' : 'Reached row ' + (6 - row) + '. Tap to retry';
       snd(won ? 'fanfare' : 'boom'); if (won) quest('stack');
     }
     $('stk-btn').addEventListener('click', () => {
@@ -292,7 +294,7 @@
     const count = $('kl-count');
     function guide() {
       tines.forEach((t) => t.classList.remove('next'));
-      if (song < 0) { count.textContent = 'free play'; return; }
+      if (song < 0) { count.textContent = 'Free play'; return; }
       const name = SONGS[song][0], notes = SONGS[song][1];
       count.textContent = name + ' ' + pos + '/' + notes.length;
       tines[NOTE.indexOf(notes[pos])].classList.add('next');
@@ -392,7 +394,7 @@
     const say = (a, b) => { st.textContent = a; sub.textContent = b; };
     const setNeedle = (v) => { needle.style.top = (150 - v * 150).toFixed(1) + 'px'; };
     function swing(t) { if (mode !== 'aim') return; aim = 0.5 - 0.5 * Math.cos((t - t0) / 1000 * 3.6); setNeedle(aim); raf = requestAnimationFrame(swing); }
-    function reset() { rocket.style.transition = 'none'; rocket.style.transform = ''; rocket.style.opacity = ''; km.textContent = 0; setNeedle(0); say('Ready', 'press launch'); go.textContent = 'LAUNCH'; go.disabled = false; mode = 'idle'; }
+    function reset() { rocket.style.transition = 'none'; rocket.style.transform = ''; rocket.style.opacity = ''; km.textContent = 0; setNeedle(0); say('Ready', 'Press launch'); go.textContent = 'Launch'; go.disabled = false; mode = 'idle'; }
     function fly(power) {
       mode = 'fly'; go.disabled = true;
       const ok = power >= ZONE[0] && power <= ZONE[1], hot = power > ZONE[1];
@@ -415,8 +417,8 @@
       }, 700);
     }
     go.addEventListener('click', () => {
-      if (mode === 'idle') { mode = 'aim'; t0 = performance.now(); go.textContent = 'STOP'; say('Set thrust', 'stop in the green'); snd('tick'); raf = requestAnimationFrame(swing); return; }
-      if (mode === 'aim') { cancelAnimationFrame(raf); go.textContent = 'LAUNCH'; snd('snap'); fly(aim); }
+      if (mode === 'idle') { mode = 'aim'; t0 = performance.now(); go.textContent = 'Stop'; say('Set thrust', 'Stop in the green'); snd('tick'); raf = requestAnimationFrame(swing); return; }
+      if (mode === 'aim') { cancelAnimationFrame(raf); go.textContent = 'Launch'; snd('snap'); fly(aim); }
     });
     setNeedle(0);
   })();
@@ -453,14 +455,14 @@
       snd('beep', 88);
       setTimeout(() => {
         const r = pick(REPLIES); box.classList.remove('rx'); $('cm-tag').textContent = 'They replied:';
-        write(rsvg, r.toLowerCase().replace(/[^a-z ]/g, '').slice(0, 26), '#ff8fb3', 0.7);
+        write(rsvg, r.toLowerCase().replace(/[^a-z ]/g, '').slice(0, 26), '#2a1c0c', 0.7);
         $('cm-reply').textContent = '“' + r + '”'; snd('reveal', 5);
         if (txt.split(' ').length >= 3) quest('comms');
       }, 1300);
     }
     function render() {
       const txt = pad.innerText.toLowerCase().replace(/\s+/g, ' ').trim();
-      write(out, txt.slice(-18), '#4de8c0', 1);
+      write(out, txt.slice(-18), '#ffb648', 1);
       clearTimeout(replyT);
       if (txt.split(' ').filter(Boolean).length >= 2 && txt !== lastSent) replyT = setTimeout(() => answer(txt), 1600);
     }
@@ -515,7 +517,7 @@
     const PAL = [['#ffcf8a', '#e0894a', '#b5552e', 'desert world'], ['#9be7ff', '#4aa8e0', '#2a5cb5', 'ocean world'], ['#d8b4ff', '#9b6bff', '#5a33b5', 'gas giant'],
       ['#b7f5a8', '#5cc27a', '#2c7a4e', 'jungle world'], ['#ffd0e0', '#ff7aa8', '#c43b6e', 'candy planet'], ['#f2f2f2', '#b8c4d6', '#6f7f99', 'ice world']];
     const SYL = ['ka', 'zo', 'ri', 'xa', 'lu', 'ne', 'mo', 'ta', 'vi', 'qu', 'pe', 'or', 'an', 'el'];
-    let pal = 2, rings = true, moons = 1, name = 'Zorilu', bands = 0.5;
+    let pal = 0, rings = true, moons = 1, name = 'Zorilu', bands = 0.5;
     const svg = $('pl-svg');
     function draw() {
       const p = PAL[pal], cx = 360, cy = 360, R = 150;
@@ -555,7 +557,7 @@
       if (!docking) { phase += dt * speed; place(); }
       raf = requestAnimationFrame(loop);
     }
-    function startRun() { run = true; last = 0; speed = 1.6; msg.textContent = 'Press DOCK when lined up'; raf = requestAnimationFrame(loop); }
+    function startRun() { run = true; last = 0; speed = 1.6; msg.textContent = 'Press Dock when lined up'; raf = requestAnimationFrame(loop); }
     go.addEventListener('click', () => {
       if (!run) { streak = 0; $('dk-s').textContent = 0; startRun(); snd('coin'); return; }
       if (docking) return;
@@ -566,7 +568,7 @@
           streak++; $('dk-s').textContent = streak; speed += 0.35; msg.textContent = off < 12 ? 'Perfect dock!' : 'Docked!'; snd('win');
           if (streak > best) { best = streak; store('dock', best); $('dk-b').textContent = best; }
           if (streak >= 5) quest('dock');
-        } else { msg.textContent = 'Missed! Streak ' + streak + ' · press DOCK'; snd('boom'); run = false; cancelAnimationFrame(raf); }
+        } else { msg.textContent = 'Missed! Press Dock to retry'; snd('boom'); run = false; cancelAnimationFrame(raf); }
         setTimeout(() => { ship.classList.remove('up'); ship.style.top = '300px'; phase = Math.random() * 6; place(); docking = false; }, 450);
       }, 380);
     });

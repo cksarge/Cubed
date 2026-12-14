@@ -6,12 +6,12 @@ A twisty puzzle cube where every face is a playable mini-game. Twist the rows, s
 
 | Cube | Faces |
 | --- | --- |
-| **Studio** | Beat sequencer, Clock, Twist remote, Mines, Write, Draw |
+| **Studio** | Beat sequencer, Clock, Slide puzzle, Mines, Write, Draw |
 | **Arcade** | Whack-a-Blob, Reflex, Lucky Slots, Stacker, Tic-Tac-Toe, Echo |
 | **Garden** | Mochi the pet, Fortune Cookies, Garden, Bubble Wrap, Lanterns, Kalimba |
 | **Space** | Asteroid Miner, Stargazer, Launch, Alien Translator, Docking, Planet Maker |
 
-Each cube has four quests. Stars from quests unlock the Garden (2★) and Space (5★) cubes. Press **Scramble** to race the clock: the timer starts on your first twist and stops when the cube is solved. Best times are saved in your browser.
+Pick a cube from the main menu (click the Cubed logo to get back to it). Each cube has four quests; click the star counter to see them all. Stars from quests unlock the Garden (2★) and Space (5★) cubes. Press **Scramble** to race the clock: the timer starts on your first twist and stops when the cube is solved. Best times are saved in your browser.
 
 ## Running it
 
@@ -26,5 +26,5 @@ The cube is drawn with the browser's **HTML-in-Canvas** feature, so it needs **C
 - `js/engine.js`: the WebGL cube engine (twisting, picking, HTML-in-Canvas hit testing)
 - `js/sound.js`: synthesized Web Audio sounds, no samples
 - `js/apps-studio.js`, `js/apps-themes.js`: the face apps
-- `js/game.js`: themes, quests, stars, races
+- `js/game.js`: main menu, themes, quests, stars, races
 - `js/unsupported.js`: fallback page for browsers without HTML-in-Canvas
