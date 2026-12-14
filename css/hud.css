@@ -81,7 +81,7 @@ button{font:inherit;color:inherit}
 .modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:rgba(6,6,12,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:mfade .25s ease-out}
 .modal[hidden]{display:none}
 @keyframes mfade{from{opacity:0}}
-.sheet,.shelf{position:relative;width:min(560px,100%);max-height:calc(100vh - 48px);overflow:auto;border-radius:26px;padding:34px 34px 30px;
+.sheet,.shelf{position:relative;width:min(560px,100%);max-height:min(760px,calc(100vh - 160px));max-height:min(760px,calc(100dvh - 160px));scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;overflow:auto;border-radius:26px;padding:34px 34px 30px;
   background:linear-gradient(#1d1c27,#16151e);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -6px 0 rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.6),0 40px 90px rgba(0,0,0,.55);animation:mup .4s cubic-bezier(.3,1.3,.5,1)}
 .shelf{width:min(1080px,100%)}
 .sheet.help{width:min(760px,100%)}
@@ -301,3 +301,11 @@ body.in-menu #hud,body.in-menu #tools,body.in-menu #race{visibility:hidden}
 #tr-n{margin-left:8px;color:#ffd54a}
 #toast .trophy-ic{width:26px;height:26px}
 @media (max-width:640px){.opts{grid-template-columns:repeat(3,1fr)}}
+
+/* pop-up sheets keep some room around them; only small screens let them grow */
+@media (max-height:700px),(max-width:600px){.sheet,.shelf{max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px)}}
+/* test mode badge (no_fun_mode = true in the console) */
+#testmode{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:40;padding:5px 12px;border:0;border-radius:99px;cursor:pointer;
+  font:700 11px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:#1a1300;background:#ffd54a;box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:.85}
+#testmode:hover{opacity:1}
+#testmode::after{content:' \00d7';}

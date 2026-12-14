@@ -104,7 +104,7 @@
     ['owl', 'Night owl', 'Play after midnight', 1], ['bird', 'Early bird', 'Play at sunrise', 1], ['undo', 'Second thoughts', 'Undo 50 moves', 1],
     ['marathon', 'Marathon', 'Finish a race that took over 10 minutes', 1], ['party', 'Party animal', 'Throw every kind of win party', 1]
   ];
-  const isFree = (o) => o.all ? starCount() >= 32 : total() >= o.need;
+  const isFree = (o) => TEST || (o.all ? starCount() >= 32 : total() >= o.need);
   function trophy(id) {
     if (save.troph[id]) return; const t = TROPHIES.find((x) => x[0] === id); if (!t) return;
     save.troph[id] = Date.now(); persist();
@@ -122,8 +122,16 @@
   }
 
   // ------------------------------------------------------------ saved progress
-  const KEY = 'cubed.game';
+  // Test mode, for trying everything out: type  no_fun_mode = true  in the browser console (false to leave).
+  // It plays on a separate save, so real progress is never touched, and unlocks every cube, reward and gold quest.
+  const TEST = (() => { try { return localStorage.getItem('cubed.testmode') === '1'; } catch (_) { return false; } })();
+  Object.defineProperty(window, 'no_fun_mode', { configurable: true, get: () => TEST, set: (v) => {
+    try { if (v) localStorage.setItem('cubed.testmode', '1'); else localStorage.removeItem('cubed.testmode'); } catch (_) {}
+    if (!!v !== TEST) location.reload();
+  } });
+  const KEY = TEST ? 'cubed.game.test' : 'cubed.game';
   let save = {}; try { save = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) {}
+  if (TEST) save.seen = 1;
   save.stars = save.stars || {}; save.best = save.best || {}; save.gold = save.gold || {}; save.troph = save.troph || {};
   save.look = Object.assign({ finish: 'classic', room: 'own', sound: 'classic', party: 'confetti' }, save.look || {});
   save.stat = Object.assign({ twists: 0, undos: 0, played: {}, parties: {} }, save.stat || {});
@@ -133,11 +141,12 @@
   const total = () => starCount() + goldCount();   // what rewards and ranks count: every star, gold ones too
   const has = (tid, q) => (save.stars[tid] || []).indexOf(q) >= 0;
   const hasGold = (tid, q) => (save.gold[tid] || []).indexOf(q) >= 0;
-  const mastery = (t) => t.quests.every((q) => has(t.id, q[0]));           // all four quests done: the gold ones appear
+  const mastery = (t) => TEST || t.quests.every((q) => has(t.id, q[0]));           // all four quests done: the gold ones appear
   const mastered = (t) => mastery(t) && t.gold.every((q) => hasGold(t.id, q[0]));
 
+  const open_ = (t) => TEST || starCount() >= t.need;   // is this cube unlocked?
   let theme = byId(save.theme);
-  if (starCount() < theme.need) theme = THEMES[0];
+  if (!open_(theme)) theme = THEMES[0];
 
   // ------------------------------------------------------------ toast and confetti
   const toast = $('toast'); let toastT = 0;
@@ -239,7 +248,7 @@
     persist(); drawQuests(id); snd('fanfare'); confetti(90, gold ? ['#ffd54a', '#fff1a8', '#f5b90f', '#ffffff'] : null);
     const opened = THEMES.filter((t) => t.need > stBefore && t.need <= starCount()), extra = [];
     if (opened.length) extra.push(opened.map((t) => t.name).join(', ') + ' cube unlocked!');
-    if (!gold && mastery(theme)) extra.push('Gold quests revealed!');
+    if (!gold && !TEST && mastery(theme)) extra.push('Gold quests revealed!');
     if (gold && mastered(theme)) { extra.push('Cube mastered!'); trophy('master'); }
     const news = newRewards(before, total()); if (news.length) extra.push('New: ' + news.join(', '));
     say(STAR + '<span>' + (gold ? 'Gold quest' : 'Quest complete') + ': <b>' + text + '</b>' + (extra.length ? ' · ' + extra.join(' · ') : '') + '</span>', extra.length ? 5200 : 3200);
@@ -331,7 +340,7 @@
   });
   window.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (openM) { close(); e.stopPropagation(); } else if (!menu.hidden && starCount() >= theme.need) { closeMenu(); e.stopPropagation(); }
+    if (openM) { close(); e.stopPropagation(); } else if (!menu.hidden && open_(theme)) { closeMenu(); e.stopPropagation(); }
   }, true);
 
   const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
@@ -342,7 +351,7 @@
   function buildCards() {
     const n = starCount(), wrap = $('cards'); wrap.textContent = '';
     THEMES.forEach((t, i) => {
-      const locked = n < t.need, got = Math.min(t.quests.length, (save.stars[t.id] || []).length), b = save.best[t.id];
+      const locked = !open_(t), got = Math.min(t.quests.length, (save.stars[t.id] || []).length), b = save.best[t.id];
       const card = document.createElement('button'); card.type = 'button';
       card.className = 'card' + (t === theme ? ' on' : '') + (locked ? ' locked' : '') + (!locked && mastered(t) ? ' mastered' : '');
       card.style.setProperty('--bg', t.bg); card.style.setProperty('--a', t.accent); card.style.setProperty('--i', i);
@@ -373,7 +382,7 @@
     $('st-fill').style.width = (100 * n / TOTAL) + '%';
     $('st-marks').innerHTML = THEMES.filter((t) => t.need).map((t) => '<span class="' + (n >= t.need ? 'on' : '') + '" style="left:' + (100 * t.need / TOTAL) + '%">' + t.name + '<br>' + t.need + '★</span>').join('');
     $('st-list').innerHTML = THEMES.map((t) => {
-      const locked = n < t.need, got = (save.stars[t.id] || []).length, gm = mastery(t), b = save.best[t.id];
+      const locked = !open_(t), got = (save.stars[t.id] || []).length, gm = mastery(t), b = save.best[t.id];
       const li = (q, done, cls) => '<li class="' + (done ? 'done' : '') + (cls ? ' ' + cls : '') + '"><i>' + STAR + '</i>' + q[1] + '</li>';
       return '<section class="sc-cube' + (locked ? ' locked' : '') + (mastered(t) ? ' mastered' : '') + '" style="--a:' + t.accent + '"><header><i></i><h4>' + t.name + '</h4>' + (b && !locked ? '<em class="bt">' + MEDAL(medalOf(b.t)) + fmt(b.t) + '</em>' : '') + '<span>' + (locked ? LOCK + 'Unlocks at ' + t.need + ' ★' : (gm ? got + (save.gold[t.id] || []).length + ' / ' + (t.quests.length + t.gold.length) : got + ' / ' + t.quests.length)) + '</span></header><ul>' +
         t.quests.map((q) => li(q, has(t.id, q[0]))).join('') +
@@ -389,7 +398,7 @@
     if (!rb.classList.contains('armed')) { rb.classList.add('armed'); rb.lastChild.textContent = 'Tap again to reset all stars'; snd('tick'); armT = setTimeout(disarm, 4000); return; }
     disarm(); save.stars = {}; save.gold = {}; persist(); applyLook(); drawRank(); drawQuests(); openStars(); snd('boom');
     say('<span>Stars reset. Every quest is ready to earn again.</span>');
-    if (theme.need > 0) applyTheme(THEMES[0], true);   // the cube in play is locked again
+    if (!open_(theme)) applyTheme(THEMES[0], true);   // the cube in play is locked again
   });
   $('stars').addEventListener('click', openStars);
   $('mn-stars').addEventListener('click', openStars);
@@ -442,5 +451,7 @@
   // ------------------------------------------------------------ start
   applyTheme(theme, true);
   openMenu();
+  if (TEST) { const b = document.createElement('button'); b.id = 'testmode'; b.type = 'button'; b.title = 'Leave test mode (no_fun_mode = false)'; b.textContent = 'Test mode'; b.addEventListener('click', () => { window.no_fun_mode = false; }); document.body.appendChild(b); console.info('Cubed test mode is on: everything is unlocked, on a separate save. Type  no_fun_mode = false  to leave.'); }
+  else console.info('Cubed: type  no_fun_mode = true  to unlock everything for testing (uses a separate save).');
   setTimeout(() => { clockTrophies(); if (starCount() >= 10) trophy('ten'); if (THEMES.every((t) => starCount() >= t.need)) trophy('all'); if (THEMES.some(mastered)) trophy('master'); }, 2500);
 })();
